@@ -17,7 +17,7 @@
                 <img src="{{ asset('images/univents-logo.png') }}" alt="Univents" class="h-8 w-auto object-contain">
                 <span class="text-xl font-extrabold tracking-tight text-white">Uni<span class="text-[#1E90FF]">vents</span></span>
             </a>
-            <span class="hidden sm:inline-block ml-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCCC6B]/20 text-[#FCCC6B] border border-[#FCCC6B]/30 uppercase tracking-wider">Administrator</span>
+            <span class="hidden sm:inline-block ml-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1E90FF]/20 text-[#1E90FF] border border-[#1E90FF]/30 uppercase tracking-wider">Administrator</span>
             @if($headerTitle)
                 <div class="hidden sm:block h-5 w-[1px] bg-white/20 ml-2"></div>
                 <span class="hidden sm:inline-block text-xs font-semibold text-[#1E90FF]">{{ $headerTitle }}</span>
@@ -58,7 +58,7 @@
                 </div>
             </details>
             <a href="{{ route('admin.profile') }}" class="flex items-center gap-2.5 text-xs font-semibold text-white/90 hover:text-white transition">
-                <div class="w-8 h-8 rounded-full bg-[#FCCC6B]/20 border border-[#FCCC6B]/50 flex items-center justify-center text-[#FCCC6B] font-bold text-xs">
+                <div class="w-8 h-8 rounded-full bg-[#1E90FF]/20 border border-[#1E90FF]/50 flex items-center justify-center text-[#1E90FF] font-bold text-xs">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                 </div>
                 <span class="hidden md:inline font-medium text-white">{{ Auth::user()->name }}</span>
