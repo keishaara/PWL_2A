@@ -44,7 +44,6 @@
         <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 pt-10 pb-10">
             <div class="max-w-6xl mx-auto">
 
-            {{-- Judul --}}
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
                 <div>
                     <h1 class="font-display text-2xl font-extrabold tracking-tight text-brand-navy leading-none">Acara saya</h1>
@@ -69,7 +68,7 @@
             </div>
             @endif
 
-            {{-- Ringkasan pengelola: acara berikutnya + perlu perhatian --}}
+            <!-- Ringkasan pengelola: acara berikutnya + perlu perhatian -->
             @php
                 $upcoming = $events->where('status', 'approved')
                     ->filter(fn ($e) => $e->start_date && $e->start_date->isFuture())
@@ -98,7 +97,7 @@
             @endphp
 
             <div class="grid grid-cols-1 lg:grid-cols-5 lg:items-stretch gap-3 mb-6">
-                {{-- Acara berikutnya --}}
+                <!-- Acara berikutnya -->
                 <div class="lg:col-span-3 lg:h-56 rounded-xl bg-brand-cyber text-white p-4 flex flex-col justify-between gap-3">
                     @if($next)
                     <div class="flex items-start justify-between gap-4">
@@ -137,7 +136,7 @@
                     <p class="text-xs text-white/50 border-t border-white/10 pt-3">{{ $totalPeserta }} peserta terdaftar di semua acara pada halaman ini</p>
                 </div>
 
-                {{-- Perlu perhatian --}}
+                <!-- Perlu perhatian -->
                 <div class="lg:col-span-2 lg:h-56 rounded-xl bg-white border border-slate-200/80 p-4 flex flex-col">
                     <p class="font-display font-bold text-brand-navy text-sm">Perlu perhatian</p>
                     @if($alerts->isEmpty())
@@ -159,7 +158,7 @@
 
             </div>
 
-            {{-- Filter status --}}
+            <!-- Filter status -->
             @php
                 $tabs = [
                     ['label' => 'Semua', 'status' => null, 'count' => $stats['all']],
@@ -179,7 +178,7 @@
                 @endforeach
             </nav>
 
-            {{-- Daftar tiket --}}
+            <!-- Daftar tiket -->
             <div class="space-y-2.5">
                 @forelse($events as $event)
                 @php
@@ -206,7 +205,7 @@
 
                 <article class="relative flex flex-col sm:flex-row bg-white rounded-xl border border-slate-200/80">
 
-                    {{-- Stub tanggal --}}
+                    <!-- Stub tanggal -->
                     <div class="sm:w-20 shrink-0 flex sm:flex-col items-center justify-center gap-2 sm:gap-0 px-3 py-2.5 rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl {{ $stub }}">
                         @if($event->start_date)
                         <span class="font-display text-2xl font-extrabold leading-none">{{ $event->start_date->format('d') }}</span>
@@ -217,13 +216,13 @@
                         @endif
                     </div>
 
-                    {{-- Sobekan --}}
+                    <!-- Sobekan -->
                     <div class="hidden sm:block relative w-0 my-0 border-l-2 border-dashed border-slate-300">
                         <span class="absolute -top-1.5 -left-1.5 w-3 h-3 rounded-full bg-brand-warm border border-slate-200/80 [clip-path:inset(50%_0_0_0)]"></span>
                         <span class="absolute -bottom-1.5 -left-1.5 w-3 h-3 rounded-full bg-brand-warm border border-slate-200/80 [clip-path:inset(0_0_50%_0)]"></span>
                     </div>
 
-                    {{-- Isi tiket --}}
+                    <!-- Isi tiket -->
                     <div class="flex-1 min-w-0 px-4 py-3 flex flex-col gap-2">
                         <div class="flex items-start justify-between gap-4">
                             <div class="min-w-0">
@@ -249,7 +248,7 @@
                         @endif
 
                         <div class="flex flex-wrap items-center justify-between gap-3">
-                            {{-- Kursi --}}
+                            <!-- Kursi -->
                             <a href="{{ route('organisasi.events.participants', $event->id) }}" class="group flex items-center gap-3">
                                 <span class="flex gap-0.5" aria-hidden="true">
                                     @for($i = 1; $i <= 10; $i++)
@@ -261,7 +260,7 @@
                                 </span>
                             </a>
 
-                            {{-- Aksi --}}
+                            <!-- aksi -->
                             <div class="flex items-center gap-3 text-[13px] font-medium">
                                 @if($event->status === 'approved')
                                 <a href="{{ route('events.show', $event->slug) }}" target="_blank" class="text-brand-blue hover:underline" title="Acara yang sudah disetujui tidak bisa diedit">
@@ -294,7 +293,7 @@
             </div>
             @endif
 
-            {{-- Pintasan ke menu lain (mengikuti navigasi sidebar) --}}
+            <!-- shortcuts ke menu lain -->
             @php
                 $shortcuts = [
                     ['Verifikasi pembayaran', 'Cek bukti bayar peserta acara berbayar.', route('organisasi.payments.index'), 'fa-receipt', 'bg-brand-blue text-white', isset($pendingPayments) ? $pendingPayments . ' menunggu' : null],

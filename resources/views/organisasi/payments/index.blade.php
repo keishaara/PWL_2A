@@ -6,18 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verifikasi Pembayaran - Penyelenggara Univents</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        display: ['"Bricolage Grotesque"', 'sans-serif'],
+                        sans: ['Figtree', 'sans-serif'],
+                    },
                     colors: {
                         brand: {
                             navy: '#14213D',
                             coral: '#FF6B5B',
                             blue: '#1E90FF',
-                            warmBg: '#F8F6F1',
-                        }
+                            cyber: '#121E38',
+                            warm: '#F8F6F1',
+                            amber: '#FCCC6B',
+                        },
                     }
                 }
             }
@@ -25,361 +34,308 @@
     </script>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-brand-warm text-brand-cyber antialiased min-h-screen flex flex-col justify-between font-sans">
 
     @include('organisasi.partials.header', ['title' => 'Verifikasi Pembayaran'])
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
+    @php
+        $field = 'px-3 py-2 rounded-lg border border-slate-300 bg-white text-[13px] text-slate-700 placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none transition';
+        $tabs = [
+            ['Semua', null, null],
+            ['Perlu verifikasi', 'waiting_verification', $stats['waiting_count']],
+            ['Lunas', 'paid', $stats['paid_count']],
+            ['Belum bayar', 'pending', $stats['pending_count'] ?? 0],
+            ['Ditolak', 'rejected', $stats['rejected_count']],
+        ];
+        $btnConfirm = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-blue hover:bg-[#1A7FE0] text-white text-xs font-semibold transition';
+        $btnReject  = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-brand-navy hover:border-brand-coral hover:text-brand-coral text-xs font-semibold transition';
+    @endphp
+
+    <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
 
         @include('organisasi.partials.sidebar', ['active' => 'payments'])
 
-        <main class="flex-1 min-w-0">
+        <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 pt-10 pb-10">
+            <div class="max-w-6xl mx-auto">
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div>
-                    <h1 class="text-2xl font-extrabold text-brand-navy">Verifikasi Pembayaran & Rekap</h1>
-                    <p class="text-xs text-slate-500 mt-1">Periksa bukti transfer mahasiswa dan kelola laporan keuangan kegiatan Anda.</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <a href="{{ route('organisasi.payments.export', request()->only('event_id')) }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
-                        <i class="fa-solid fa-file-excel text-sm"></i>
-                        <span>Ekspor Laporan Excel (.xlsx)</span>
+                <!-- judul -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+                    <div>
+                        <h1 class="font-display text-2xl font-extrabold tracking-tight text-brand-navy leading-none">Verifikasi pembayaran</h1>
+                        <p class="text-sm text-slate-600 mt-2">Periksa bukti transfer mahasiswa dan unduh rekap keuangan kegiatanmu.</p>
+                    </div>
+                    <a href="{{ route('organisasi.payments.export', request()->only('event_id')) }}" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 hover:border-brand-navy text-brand-navy text-sm font-semibold transition">
+                        <i class="fa-solid fa-file-excel text-xs"></i>
+                        <span>Ekspor Excel</span>
                     </a>
                 </div>
-            </div>
 
-            @if(session('success'))
-            <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-center gap-2">
-                <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>
-                <span>{{ session('success') }}</span>
-            </div>
-            @endif
+                <!-- notif -->
+                @if(session('success'))
+                <div class="mb-4 px-4 py-3 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-brand-blue"></i><span>{{ session('success') }}</span>
+                </div>
+                @endif
+                @if(session('info'))
+                <div class="mb-4 px-4 py-3 rounded-lg bg-white border border-slate-200 text-sm text-slate-700 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-brand-blue"></i><span>{{ session('info') }}</span>
+                </div>
+                @endif
+                @if($errors->any())
+                <div class="mb-4 px-4 py-3 rounded-lg bg-brand-coral/10 border border-brand-coral/30 text-sm text-brand-navy space-y-1">
+                    @foreach ($errors->all() as $error)
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-circle-exclamation text-brand-coral"></i><span>{{ $error }}</span></div>
+                    @endforeach
+                </div>
+                @endif
 
-            @if(session('info'))
-            <div class="mb-6 p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs sm:text-sm flex items-center gap-2">
-                <i class="fa-solid fa-circle-info text-blue-600 text-base"></i>
-                <span>{{ session('info') }}</span>
-            </div>
-            @endif
-
-            @if($errors->any())
-            <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm space-y-1">
-                @foreach ($errors->all() as $error)
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-circle-exclamation text-rose-600 text-base"></i>
-                        <span>{{ $error }}</span>
+                <!-- Ringkasan -->
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-3 mb-6">
+                    <div class="lg:col-span-2 rounded-xl bg-brand-cyber text-white p-4 flex flex-col justify-between gap-4">
+                        <p class="text-xs text-white/60">Uang masuk (lunas)</p>
+                        <p class="font-display text-3xl font-extrabold leading-none text-brand-amber">Rp {{ number_format($stats['total_income'], 0, ',', '.') }}</p>
+                        <p class="text-xs text-white/60">{{ $stats['paid_count'] }} transaksi, tiket sudah terbit</p>
                     </div>
-                @endforeach
-            </div>
-            @endif
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
-                    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-cyan"></div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Uang Masuk (Lunas)</span>
-                    <span class="text-xl font-extrabold text-brand-navy mt-1 block">
-                        Rp {{ number_format($stats['total_income'], 0, ',', '.') }}
-                    </span>
-                    <span class="text-[11px] text-teal-600 font-semibold">{{ $stats['paid_count'] }} transaksi</span>
-                </div>
-
-                <div class="bg-white p-4 rounded-2xl border border-blue-200 bg-blue-50/20 shadow-sm relative overflow-hidden">
-                    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-500"></div>
-                    <span class="text-[11px] font-bold text-blue-600 uppercase tracking-wider block">Perlu Verifikasi</span>
-                    <span class="text-xl font-extrabold text-brand-navy mt-1 block">{{ $stats['waiting_count'] }}</span>
-                    <span class="text-[11px] text-blue-500 font-semibold">Mahasiswa upload bukti</span>
-                </div>
-
-                <div class="bg-white p-4 rounded-2xl border border-emerald-200 bg-emerald-50/20 shadow-sm relative overflow-hidden">
-                    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald-500"></div>
-                    <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider block">Total Lunas</span>
-                    <span class="text-xl font-extrabold text-brand-navy mt-1 block">{{ $stats['paid_count'] }}</span>
-                    <span class="text-[11px] text-emerald-600 font-semibold">Tiket diterbitkan</span>
-                </div>
-
-                <div class="bg-white p-4 rounded-2xl border border-rose-200 bg-rose-50/20 shadow-sm relative overflow-hidden">
-                    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-rose-500"></div>
-                    <span class="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">Ditolak</span>
-                    <span class="text-xl font-extrabold text-brand-navy mt-1 block">{{ $stats['rejected_count'] }}</span>
-                    <span class="text-[11px] text-rose-500 font-semibold">Bukti tidak valid</span>
-                </div>
-            </div>
-
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6">
-                <form action="{{ route('organisasi.payments.index') }}" method="GET" class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <a href="{{ route('organisasi.payments.index', array_merge(request()->except('status', 'page'))) }}" 
-                           class="px-3 py-1.5 rounded-lg text-xs font-bold transition {{ !request('status') ? 'bg-brand-navy text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                            Semua
-                        </a>
-                        <a href="{{ route('organisasi.payments.index', array_merge(request()->except('page'), ['status' => 'waiting_verification'])) }}" 
-                           class="px-3 py-1.5 rounded-lg text-xs font-bold transition {{ request('status') === 'waiting_verification' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                            Perlu Verifikasi ({{ $stats['waiting_count'] }})
-                        </a>
-                        <a href="{{ route('organisasi.payments.index', array_merge(request()->except('page'), ['status' => 'paid'])) }}" 
-                           class="px-3 py-1.5 rounded-lg text-xs font-bold transition {{ request('status') === 'paid' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                            Lunas ({{ $stats['paid_count'] }})
-                        </a>
-                        <a href="{{ route('organisasi.payments.index', array_merge(request()->except('page'), ['status' => 'pending'])) }}" 
-                           class="px-3 py-1.5 rounded-lg text-xs font-bold transition {{ request('status') === 'pending' ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                            Belum Bayar ({{ $stats['pending_count'] ?? 0 }})
-                        </a>
-                        <a href="{{ route('organisasi.payments.index', array_merge(request()->except('page'), ['status' => 'rejected'])) }}" 
-                           class="px-3 py-1.5 rounded-lg text-xs font-bold transition {{ request('status') === 'rejected' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                            Ditolak ({{ $stats['rejected_count'] }})
-                        </a>
+                    <div class="lg:col-span-3 rounded-xl bg-white border border-slate-200/80 p-4 flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-slate-500">Perlu verifikasi</p>
+                                <p class="font-display text-3xl font-extrabold leading-none text-brand-navy mt-1">{{ $stats['waiting_count'] }}</p>
+                                <p class="text-[13px] text-slate-600 mt-2">
+                                    {{ $stats['waiting_count'] > 0 ? 'bukti transfer menunggu kamu periksa.' : 'Tidak ada antrean. Semua bukti sudah diperiksa.' }}
+                                </p>
+                            </div>
+                            @if($stats['waiting_count'] > 0)
+                            <a href="{{ route('organisasi.payments.index', array_merge(request()->except('page'), ['status' => 'waiting_verification'])) }}" class="shrink-0 px-3 py-1.5 rounded-lg bg-brand-amber text-brand-navy text-[13px] font-semibold hover:brightness-95 transition">Periksa sekarang</a>
+                            @endif
+                        </div>
+                        <p class="text-xs text-slate-500 border-t border-slate-100 pt-3">
+                            {{ $stats['paid_count'] }} lunas · {{ $stats['pending_count'] ?? 0 }} belum bayar · {{ $stats['rejected_count'] }} ditolak
+                        </p>
                     </div>
+                </div>
+
+                <!-- Filter -->
+                <form action="{{ route('organisasi.payments.index') }}" method="GET" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+                    <nav class="flex items-center gap-1.5 overflow-x-auto" aria-label="Filter status pembayaran">
+                        @foreach($tabs as [$tabLabel, $tabStatus, $tabCount])
+                        @php
+                            $isActive = $tabStatus === null ? !request('status') : request('status') === $tabStatus;
+                            $href = $tabStatus === null
+                                ? route('organisasi.payments.index', request()->except('status', 'page'))
+                                : route('organisasi.payments.index', array_merge(request()->except('page'), ['status' => $tabStatus]));
+                        @endphp
+                        <a href="{{ $href }}" class="px-3 py-1 rounded-full text-[13px] font-medium whitespace-nowrap transition {{ $isActive ? 'bg-brand-navy text-white' : 'text-slate-600 hover:bg-white' }}">
+                            {{ $tabLabel }}
+                            @if($tabCount !== null)<span class="{{ $isActive ? 'text-white/60' : 'text-slate-400' }}">{{ $tabCount }}</span>@endif
+                        </a>
+                        @endforeach
+                    </nav>
 
                     <div class="flex items-center gap-2">
                         @if($myEvents->count() > 0)
-                        <select name="event_id" onchange="this.form.submit()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-cyan">
-                            <option value="">-- Semua Acara Saya --</option>
+                        <select name="event_id" onchange="this.form.submit()" class="{{ $field }} max-w-[11rem]" aria-label="Filter acara">
+                            <option value="">Semua acara saya</option>
                             @foreach ($myEvents as $ev)
-                                <option value="{{ $ev->id }}" {{ request('event_id') == $ev->id ? 'selected' : '' }}>
-                                    {{ Str::limit($ev->title, 28) }}
-                                </option>
+                            <option value="{{ $ev->id }}" {{ request('event_id') == $ev->id ? 'selected' : '' }}>{{ Str::limit($ev->title, 28) }}</option>
                             @endforeach
                         </select>
                         @endif
-
                         <div class="relative">
-                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari invoice/nama..." class="pl-8 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-cyan w-44 md:w-56">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari invoice atau nama" class="{{ $field }} pl-8 w-44 md:w-52">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         </div>
-                        <button type="submit" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
-                            Cari
-                        </button>
+                        <button type="submit" class="px-3 py-2 rounded-lg bg-brand-navy text-white text-[13px] font-semibold hover:bg-brand-cyber transition">Cari</button>
                     </div>
                 </form>
-            </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-100 bg-slate-50/50 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                                <th class="py-3.5 px-4">Invoice & Acara</th>
-                                <th class="py-3.5 px-4">Mahasiswa</th>
-                                <th class="py-3.5 px-4">Nominal & Bank</th>
-                                <th class="py-3.5 px-4 text-center">Bukti Transfer</th>
-                                <th class="py-3.5 px-4 text-center">Status</th>
-                                <th class="py-3.5 px-4 text-right">Aksi Verifikasi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 text-xs">
-                            @forelse($payments as $p)
-                            <tr class="hover:bg-slate-50/80 transition">
-                                <td class="py-3.5 px-4">
-                                    <div class="font-extrabold text-brand-navy">{{ $p->invoice_number }}</div>
-                                    <div class="text-[11px] text-slate-500 font-semibold line-clamp-1 mt-0.5">
-                                        {{ $p->event->title ?? '-' }}
-                                    </div>
-                                    <div class="text-[10px] text-slate-400 mt-0.5">
-                                        {{ $p->created_at->format('d M Y, H:i') }}
-                                    </div>
-                                </td>
-                                <td class="py-3.5 px-4">
-                                    <div class="font-bold text-slate-800">{{ $p->user->name ?? '-' }}</div>
-                                    <div class="text-[11px] text-slate-500">{{ $p->user->npm ?? 'NPM: -' }}</div>
-                                    <div class="text-[10px] text-slate-400">{{ $p->user->email ?? '-' }}</div>
-                                </td>
-                                <td class="py-3.5 px-4">
-                                    <div class="font-bold text-brand-navy">Rp {{ number_format($p->amount, 0, ',', '.') }}</div>
-                                    <div class="text-[11px] text-slate-500">{{ $p->bank_name ?? '-' }}</div>
-                                </td>
-                                <td class="py-3.5 px-4 text-center">
-                                    @if($p->payment_proof)
-                                        @php
-                                            $proofUrl = \Illuminate\Support\Str::startsWith($p->payment_proof, ['http://', 'https://'])
-                                                ? $p->payment_proof
-                                                : asset('storage/' . $p->payment_proof);
-                                        @endphp
-                                        <button type="button" 
-                                                onclick="openProofModal('{{ $proofUrl }}', '{{ $p->invoice_number }}', '{{ $p->user->name ?? '-' }}', '{{ number_format($p->amount, 0, ',', '.') }}')" 
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 font-bold transition text-[11px]">
-                                            <i class="fa-solid fa-image"></i>
-                                            <span>Lihat Bukti</span>
-                                        </button>
-                                    @else
-                                        <span class="text-slate-400 italic text-[11px]">Belum diunggah</span>
-                                    @endif
-                                </td>
-                                <td class="py-3.5 px-4 text-center">
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold border {{ $p->status_badge_class }}">
-                                        {{ $p->status_label }}
-                                    </span>
-                                    @if($p->rejection_reason)
-                                    <div class="text-[10px] text-rose-500 italic mt-1 max-w-[150px] mx-auto truncate" title="{{ $p->rejection_reason }}">
-                                        {{ $p->rejection_reason }}
-                                    </div>
-                                    @endif
-                                </td>
-                                <td class="py-3.5 px-4 text-right">
-                                    <div class="inline-flex items-center justify-end gap-1.5">
-                                        @if($p->status === 'waiting_verification')
-                                            <!-- Tombol Konfirmasi Lunas -->
-                                            <form action="{{ route('organisasi.payments.confirm', $p->id) }}" method="POST" onsubmit="return confirm('Konfirmasi lunas pembayaran invoice {{ $p->invoice_number }}? E-Ticket akan otomatis terbit untuk mahasiswa.');">
-                                                @csrf
-                                                <button type="submit" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm text-[11px]">
-                                                    <i class="fa-solid fa-check"></i>
-                                                    <span>Konfirmasi Lunas</span>
-                                                </button>
-                                            </form>
+                <!-- Daftar pembayaran -->
+                <div class="bg-white rounded-xl border border-slate-200/80 overflow-hidden">
+                    <div class="hidden md:grid grid-cols-12 gap-4 px-4 py-2.5 bg-brand-warm/60 border-b border-slate-200/80 text-xs font-semibold text-slate-500">
+                        <div class="col-span-3">Invoice dan acara</div>
+                        <div class="col-span-2">Mahasiswa</div>
+                        <div class="col-span-2">Nominal</div>
+                        <div class="col-span-2">Status</div>
+                        <div class="col-span-3 text-right">Aksi</div>
+                    </div>
 
-                                            <!-- Tombol Tolak -->
-                                            <button type="button" 
-                                                    onclick="openRejectModal('{{ route('organisasi.payments.reject', $p->id) }}', '{{ $p->invoice_number }}')" 
-                                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-600 hover:bg-rose-50 font-bold transition text-[11px]">
-                                                <i class="fa-solid fa-xmark"></i>
-                                                <span>Tolak</span>
-                                            </button>
-                                        @elseif($p->status === 'pending')
-                                            @if($p->payment_proof)
-                                                <form action="{{ route('organisasi.payments.confirm', $p->id) }}" method="POST" onsubmit="return confirm('Konfirmasi lunas pembayaran invoice {{ $p->invoice_number }}? E-Ticket akan otomatis terbit untuk mahasiswa.');">
-                                                    @csrf
-                                                    <button type="submit" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm text-[11px]">
-                                                        <i class="fa-solid fa-check"></i>
-                                                        <span>Konfirmasi Lunas</span>
-                                                    </button>
-                                                </form>
-                                                <button type="button" 
-                                                        onclick="openRejectModal('{{ route('organisasi.payments.reject', $p->id) }}', '{{ $p->invoice_number }}')" 
-                                                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-600 hover:bg-rose-50 font-bold transition text-[11px]">
-                                                    <i class="fa-solid fa-xmark"></i>
-                                                    <span>Tolak</span>
-                                                </button>
-                                            @else
-                                                <span class="inline-flex items-center gap-1 text-slate-400 font-semibold text-[11px] px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg" title="Mahasiswa belum mengunggah bukti transfer">
-                                                    <i class="fa-regular fa-clock"></i> Belum Bayar
-                                                </span>
-                                            @endif
-                                        @elseif($p->status === 'rejected')
-                                            <button type="button" 
-                                                    onclick="openRejectModal('{{ route('organisasi.payments.reject', $p->id) }}', '{{ $p->invoice_number }}')" 
-                                                    class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100 font-bold transition text-[10px]" title="Ubah alasan penolakan">
-                                                <i class="fa-solid fa-pen"></i> Ubah Alasan
-                                            </button>
-                                        @else
-                                            <span class="inline-flex items-center gap-1 text-emerald-600 font-bold text-[11px] px-2 py-1 bg-emerald-50 rounded-lg">
-                                                <i class="fa-solid fa-circle-check"></i> Terverifikasi
-                                            </span>
-                                        @endif
-                                    </div>
-                                </td>
-                            </tr>
-                            @empty
-                            <tr>
-                                <td colspan="6" class="text-center py-12 text-slate-400">
-                                    <i class="fa-regular fa-folder-open text-4xl mb-3 text-slate-300 block"></i>
-                                    <p class="font-semibold text-sm text-slate-600">Belum ada transaksi pembayaran yang ditemukan</p>
-                                    <p class="text-xs text-slate-400 mt-1">Pembayaran dari mahasiswa yang mendaftar di acara Anda akan muncul di sini.</p>
-                                </td>
-                            </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                    <div class="divide-y divide-slate-100">
+                        @forelse($payments as $p)
+                        @php
+                            $canReview = $p->status === 'waiting_verification' || ($p->status === 'pending' && $p->payment_proof);
+                            $dot = match ($p->status) {
+                                'waiting_verification' => 'bg-brand-amber',
+                                'rejected' => 'bg-brand-coral',
+                                'pending' => 'bg-slate-300',
+                                default => 'bg-brand-blue',
+                            };
+                            $proofUrl = null;
+                            if ($p->payment_proof) {
+                                $proofUrl = \Illuminate\Support\Str::startsWith($p->payment_proof, ['http://', 'https://'])
+                                    ? $p->payment_proof
+                                    : asset('storage/' . $p->payment_proof);
+                            }
+                        @endphp
+                        <div class="px-4 py-3.5 space-y-2 md:space-y-0 md:grid md:grid-cols-12 md:gap-4 md:items-center">
+
+                            <div class="md:col-span-3 min-w-0">
+                                <p class="font-display font-bold text-brand-navy text-sm">{{ $p->invoice_number }}</p>
+                                <p class="text-[13px] text-slate-600 truncate">{{ $p->event->title ?? '-' }}</p>
+                                <p class="text-xs text-slate-400">{{ $p->created_at->format('d M Y, H.i') }}</p>
+                            </div>
+
+                            <div class="md:col-span-2 min-w-0">
+                                <p class="text-[13px] font-semibold text-brand-navy truncate">{{ $p->user->name ?? '-' }}</p>
+                                <p class="text-xs text-slate-500">{{ $p->user->npm ?? 'NPM belum diisi' }}</p>
+                                <p class="text-xs text-slate-400 truncate">{{ $p->user->email ?? '-' }}</p>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <p class="text-[13px] font-semibold text-brand-navy">Rp {{ number_format($p->amount, 0, ',', '.') }}</p>
+                                <p class="text-xs text-slate-500">{{ $p->bank_name ?? '-' }}</p>
+                            </div>
+
+                            <div class="md:col-span-2 min-w-0">
+                                <p class="flex items-center gap-2 text-[13px] text-slate-700">
+                                    <span class="w-2 h-2 rounded-full shrink-0 {{ $dot }}"></span>{{ $p->status_label }}
+                                </p>
+                                @if($p->rejection_reason)
+                                <p class="text-xs text-slate-500 mt-0.5 truncate" title="{{ $p->rejection_reason }}">{{ $p->rejection_reason }}</p>
+                                @endif
+                            </div>
+
+                            <div class="md:col-span-3 flex flex-wrap items-center md:justify-end gap-2">
+                                @if($proofUrl)
+                                <button type="button"
+                                    data-url="{{ $proofUrl }}" data-invoice="{{ $p->invoice_number }}"
+                                    data-name="{{ $p->user->name ?? '-' }}" data-amount="{{ number_format($p->amount, 0, ',', '.') }}"
+                                    onclick="openProofModal(this)"
+                                    class="inline-flex items-center gap-1.5 px-1 py-1.5 text-xs font-semibold text-brand-blue hover:underline">
+                                    <i class="fa-regular fa-image"></i> Lihat bukti
+                                </button>
+                                @endif
+
+                                @if($canReview)
+                                <form action="{{ route('organisasi.payments.confirm', $p->id) }}" method="POST" data-invoice="{{ $p->invoice_number }}" onsubmit="return confirmPaid(this)">
+                                    @csrf
+                                    <button type="submit" class="{{ $btnConfirm }}"><i class="fa-solid fa-check"></i> Konfirmasi lunas</button>
+                                </form>
+                                <button type="button"
+                                    data-action="{{ route('organisasi.payments.reject', $p->id) }}" data-invoice="{{ $p->invoice_number }}" data-reason=""
+                                    onclick="openRejectModal(this)" class="{{ $btnReject }}">Tolak</button>
+                                @elseif($p->status === 'pending')
+                                <span class="text-xs text-slate-400" title="Mahasiswa belum mengunggah bukti transfer">Belum ada bukti</span>
+                                @elseif($p->status === 'rejected')
+                                <button type="button"
+                                    data-action="{{ route('organisasi.payments.reject', $p->id) }}" data-invoice="{{ $p->invoice_number }}" data-reason="{{ $p->rejection_reason }}"
+                                    onclick="openRejectModal(this)" class="text-xs font-semibold text-slate-500 hover:text-brand-navy hover:underline px-1 py-1.5">Ubah alasan</button>
+                                @else
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy"><i class="fa-solid fa-circle-check text-brand-blue"></i> Terverifikasi</span>
+                                @endif
+                            </div>
+                        </div>
+                        @empty
+                        <div class="py-14 text-center">
+                            <p class="font-display font-bold text-brand-navy">Belum ada transaksi di sini</p>
+                            <p class="text-sm text-slate-500 mt-1">Pembayaran dari mahasiswa yang mendaftar di acaramu akan muncul di sini.</p>
+                        </div>
+                        @endforelse
+                    </div>
+
+                    @if($payments->hasPages())
+                    <div class="p-4 border-t border-slate-100">
+                        {{ $payments->links() }}
+                    </div>
+                    @endif
                 </div>
 
-                @if($payments->hasPages())
-                <div class="p-4 border-t border-slate-100 bg-slate-50/50">
-                    {{ $payments->links() }}
-                </div>
-                @endif
             </div>
-
         </main>
     </div>
 
-    <div id="proofModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                <div>
-                    <h3 class="font-extrabold text-brand-navy text-sm">Bukti Transfer Masuk</h3>
-                    <p id="proofSubtitle" class="text-[11px] text-slate-400 mt-0.5"></p>
+    @include('organisasi.partials.footer')
+
+    <!-- Modal bukti transfer -->
+    <div id="proofModal" class="fixed inset-0 z-50 bg-brand-cyber/60 backdrop-blur-sm hidden items-center justify-center p-4" onclick="if (event.target === this) closeProofModal()">
+        <div class="bg-white rounded-xl max-w-lg w-full overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-start justify-between gap-4">
+                <div class="min-w-0">
+                    <h3 class="font-display font-bold text-brand-navy">Bukti transfer</h3>
+                    <p id="proofSubtitle" class="text-xs text-slate-500 mt-0.5 truncate"></p>
                 </div>
-                <button type="button" onclick="closeProofModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+                <button type="button" onclick="closeProofModal()" aria-label="Tutup" class="text-slate-400 hover:text-brand-navy p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <div class="p-5 bg-slate-100 flex items-center justify-center max-h-[70vh] overflow-auto">
-                <img id="proofImage" src="" alt="Bukti Transfer" class="max-w-full h-auto rounded-lg shadow-sm border border-slate-200 object-contain">
+            <div class="p-5 bg-brand-warm flex items-center justify-center max-h-[65vh] overflow-auto">
+                <img id="proofImage" alt="Bukti transfer" class="max-w-full h-auto rounded-lg border border-slate-200 object-contain">
             </div>
-            <div class="px-5 py-3 border-t border-slate-100 flex justify-between items-center bg-white">
-                <a id="proofDownloadLink" href="" target="_blank" download class="text-xs font-bold text-brand-cyan hover:underline flex items-center gap-1.5">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Ukuran Penuh
+            <div class="px-5 py-3 border-t border-slate-100 flex justify-between items-center">
+                <a id="proofDownloadLink" href="#" target="_blank" rel="noopener" class="text-[13px] font-semibold text-brand-blue hover:underline flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Buka ukuran penuh
                 </a>
-                <button type="button" onclick="closeProofModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                    Tutup
-                </button>
+                <button type="button" onclick="closeProofModal()" class="px-4 py-2 rounded-lg border border-slate-300 hover:border-brand-navy text-brand-navy text-[13px] font-semibold transition">Tutup</button>
             </div>
         </div>
     </div>
 
-    <div id="rejectModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+    <!-- Modal tolak pembayaran -->
+    <div id="rejectModal" class="fixed inset-0 z-50 bg-brand-cyber/60 backdrop-blur-sm hidden items-center justify-center p-4" onclick="if (event.target === this) closeRejectModal()">
+        <div class="bg-white rounded-xl max-w-md w-full overflow-hidden">
             <form id="rejectForm" method="POST" action="">
                 @csrf
-                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div class="px-5 py-4 border-b border-slate-100 flex items-start justify-between gap-4">
                     <div>
-                        <h3 class="font-extrabold text-brand-navy text-sm">Tolak Pembayaran</h3>
-                        <p id="rejectSubtitle" class="text-[11px] text-slate-400 mt-0.5"></p>
+                        <h3 class="font-display font-bold text-brand-navy">Tolak pembayaran</h3>
+                        <p id="rejectSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
                     </div>
-                    <button type="button" onclick="closeRejectModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
+                    <button type="button" onclick="closeRejectModal()" aria-label="Tutup" class="text-slate-400 hover:text-brand-navy p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
                 </div>
                 <div class="p-5 space-y-3">
-                    <p class="text-xs text-slate-600">
-                        Berikan alasan mengapa pembayaran ini ditolak agar mahasiswa dapat memahami dan mengunggah kembali bukti transfer yang sesuai:
-                    </p>
+                    <p class="text-[13px] text-slate-600">Tulis alasannya supaya mahasiswa tahu apa yang harus diperbaiki sebelum mengunggah ulang bukti transfer.</p>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Alasan Penolakan <span class="text-rose-500">*</span></label>
-                        <textarea name="rejection_reason" rows="3" required placeholder="Contoh: Nominal transfer kurang, foto bukti buram, atau rekening pengirim tidak sesuai." class="w-full text-xs p-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400 text-slate-700"></textarea>
+                        <label for="rejectReason" class="block text-[13px] font-semibold text-brand-navy mb-1.5">Alasan penolakan <span class="text-brand-coral">*</span></label>
+                        <textarea id="rejectReason" name="rejection_reason" rows="3" required
+                            placeholder="Contoh: Nominal transfer kurang, foto bukti buram, atau rekening pengirim tidak sesuai."
+                            class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-700 placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none transition"></textarea>
                     </div>
                 </div>
-                <div class="px-5 py-3 border-t border-slate-100 flex justify-end gap-2 bg-slate-50">
-                    <button type="button" onclick="closeRejectModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
-                        Batal
-                    </button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-sm">
-                        Kirim Penolakan
-                    </button>
+                <div class="px-5 py-3 border-t border-slate-100 flex justify-end gap-2">
+                    <button type="button" onclick="closeRejectModal()" class="px-4 py-2 rounded-lg text-[13px] font-semibold text-slate-600 hover:bg-brand-warm transition">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-brand-coral hover:bg-[#F0584A] text-white text-[13px] font-semibold transition">Kirim penolakan</button>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
-        function openProofModal(imageUrl, invoice, name, amount) {
-            document.getElementById('proofImage').src = imageUrl;
-            document.getElementById('proofDownloadLink').href = imageUrl;
-            document.getElementById('proofSubtitle').innerText = 'Invoice #' + invoice + ' - ' + name + ' (Rp ' + amount + ')';
-            const modal = document.getElementById('proofModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+        const showModal = (id) => { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); };
+        const hideModal = (id) => { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+        function openProofModal(btn) {
+            const d = btn.dataset;
+            document.getElementById('proofImage').src = d.url;
+            document.getElementById('proofDownloadLink').href = d.url;
+            document.getElementById('proofSubtitle').textContent = 'Invoice ' + d.invoice + ' · ' + d.name + ' · Rp ' + d.amount;
+            showModal('proofModal');
+        }
+        function closeProofModal() { hideModal('proofModal'); }
+
+        function openRejectModal(btn) {
+            document.getElementById('rejectForm').action = btn.dataset.action;
+            document.getElementById('rejectSubtitle').textContent = 'Invoice ' + btn.dataset.invoice;
+            document.getElementById('rejectReason').value = btn.dataset.reason || '';
+            showModal('rejectModal');
+        }
+        function closeRejectModal() { hideModal('rejectModal'); }
+
+        function confirmPaid(form) {
+            return confirm('Konfirmasi lunas untuk invoice ' + form.dataset.invoice + '? E-ticket akan otomatis terbit untuk mahasiswa.');
         }
 
-        function closeProofModal() {
-            const modal = document.getElementById('proofModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function openRejectModal(actionUrl, invoice) {
-            const form = document.getElementById('rejectForm');
-            form.action = actionUrl;
-            document.getElementById('rejectSubtitle').innerText = 'Invoice #' + invoice;
-            const modal = document.getElementById('rejectModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeRejectModal() {
-            const modal = document.getElementById('rejectModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { closeProofModal(); closeRejectModal(); }
+        });
     </script>
-    @include('organisasi.partials.footer')
 </body>
+
 </html>
