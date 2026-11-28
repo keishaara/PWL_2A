@@ -45,7 +45,7 @@
 
 <script>
     (function () {
-        const BATAS_IDLE_MS  = 60 * 1000; 
+        const BATAS_IDLE_MS  = 60 * 1000 * 15; 
         const HITUNG_MUNDUR  = 30 * 1000; 
         
         const KEEP_ALIVE_URL = @json(route('session.keep-alive'));
