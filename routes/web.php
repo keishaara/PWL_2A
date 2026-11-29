@@ -21,7 +21,7 @@ use App\Http\Controllers\NotificationController;
 Route::get('/', function () {
     $events = Event::with(['category', 'organization'])
         ->where('status', 'approved')
-        ->where('start_date', '>=', now())
+        ->where('end_date', '>=', now())
         ->orderBy('start_date', 'asc')
         ->take(3)
         ->get();
