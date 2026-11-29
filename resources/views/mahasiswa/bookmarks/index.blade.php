@@ -10,11 +10,12 @@
 
     @include('mahasiswa.partials.header', ['title' => 'Event Tersimpan'])
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
+    <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
 
-        @include('mahasiswa.partials.sidebar', ['active' => 'bookmarks'])
+    @include('mahasiswa.partials.sidebar', ['active' => 'bookmarks'])
 
-        <main class="flex-1 min-w-0">
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
+        <div class="max-w-6xl mx-auto">
 
             <div class="mb-8">
                 <span class="text-xs font-bold text-brand-coral uppercase tracking-wider block mb-1">Wishlist</span>
@@ -91,6 +92,7 @@
                         class="inline-block mt-3 text-xs font-bold text-brand-coral hover:underline">Jelajahi Acara</a>
                 </div>
             @endif
+        </div>
         </main>
     </div>
 

@@ -10,12 +10,12 @@
 
     @include('mahasiswa.partials.header', ['title' => 'E-Tiket Saya'])
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
+    <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
 
-        @include('mahasiswa.partials.sidebar', ['active' => 'tickets'])
+    @include('mahasiswa.partials.sidebar', ['active' => 'tickets'])
 
-        <main class="flex-1 min-w-0">
-
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
+        <div class="max-w-6xl mx-auto">
             <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <span class="text-xs font-bold text-brand-coral uppercase tracking-wider block mb-1">Tiket
@@ -140,7 +140,8 @@
                         class="inline-block mt-3 text-xs font-bold text-brand-coral hover:underline">Jelajahi Acara</a>
                 </div>
             @endif
-        </main>
+        </div>    
+    </main>
     </div>
 
     @include('mahasiswa.partials.footer')
