@@ -36,6 +36,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #F8F6F1;
@@ -49,16 +53,58 @@
             box-shadow: 0 8px 24px -4px rgba(255, 107, 91, 0.35);
         }
 
-        @keyframes floaty {
-
-            0%,
+        /* Pulse Ring Effect */
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.96);
+                box-shadow: 0 0 0 0 rgba(30, 144, 255, 0.6);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 9px rgba(30, 144, 255, 0);
+            }
             100% {
-                transform: translateY(0);
+                transform: scale(0.96);
+                box-shadow: 0 0 0 0 rgba(30, 144, 255, 0);
             }
+        }
 
-            50% {
-                transform: translateY(-8px);
+        .pulse-ring-badge {
+            animation: pulse-ring 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        }
+
+        /* Skeleton Shimmer Effect */
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
             }
+        }
+
+        .skeleton-shimmer {
+            position: relative;
+            overflow: hidden;
+            background-color: #E2E8F0;
+        }
+
+        .skeleton-shimmer::after {
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0,
+                rgba(255, 255, 255, 0.4) 20%,
+                rgba(255, 255, 255, 0.7) 60%,
+                rgba(255, 255, 255, 0)
+            );
+            animation: shimmer 1.8s infinite;
+            content: '';
+        }
+
+        /* Smooth Floating Animation */
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
         }
 
         .floaty {
@@ -69,12 +115,28 @@
             animation: floaty 7s ease-in-out infinite reverse;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-
-            .floaty,
-            .floaty-2 {
-                animation: none;
+        /* Modern Entrance & Lift Hover */
+        @keyframes heroEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
             }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-fade-in {
+            animation: heroEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .card-interactive {
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-interactive:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px -6px rgba(20, 33, 61, 0.1);
         }
     </style>
 </head>
@@ -134,26 +196,26 @@
 
         <section class="relative overflow-hidden bg-gradient-to-b from-white via-surface/60 to-surface px-4 sm:px-6 pt-14 pb-16 sm:pt-16">
 
-            <div class="flex justify-center mb-5">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-darkEclipse/20 text-[11px] font-bold text-darkEclipse shadow-sm">
+            <div class="flex justify-center mb-5 hero-fade-in">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-darkEclipse/20 text-[11px] font-bold text-darkEclipse shadow-sm pulse-ring-badge">
                     <span>✦</span>
                     <span class="uppercase tracking-wide">Official Campus Event Space</span>
                 </div>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-darkEclipse text-center tracking-tight leading-[1.1] max-w-3xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-darkEclipse text-center tracking-tight leading-[1.1] max-w-3xl mx-auto hero-fade-in">
                 Pusat Kolaborasi & Kegiatan Kampus <span class="text-electricBlue">Terintegrasi.</span>
             </h1>
 
-            <p class="mt-5 text-sm sm:text-base text-slate-600 text-center max-w-xl mx-auto leading-relaxed">
+            <p class="mt-5 text-sm sm:text-base text-slate-600 text-center max-w-xl mx-auto leading-relaxed hero-fade-in">
                 Temukan seminar, workshop ormawa, dan klaim tiket digital kampus dalam satu ekosistem terpadu, dari pendaftaran sampai presensi.
             </p>
 
-            <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-                <a href="#agenda" class="px-7 py-3 rounded-full bg-electricBlue hover:bg-[#187bcd] text-white text-xs font-bold shadow-md glow-blue transition">
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5 hero-fade-in">
+                <a href="#agenda" class="px-7 py-3 rounded-full bg-electricBlue hover:bg-[#187bcd] text-white text-xs font-bold shadow-md glow-blue transition transform hover:-translate-y-0.5">
                     Jelajahi Agenda <i class="fa-solid fa-bolt ml-1"></i>
                 </a>
-                <a href="#peran" class="px-7 py-3 rounded-full bg-white hover:bg-slate-50 text-darkEclipse text-xs font-bold border border-darkEclipse transition">
+                <a href="#peran" class="px-7 py-3 rounded-full bg-white hover:bg-slate-50 text-darkEclipse text-xs font-bold border border-darkEclipse transition transform hover:-translate-y-0.5">
                     Pelajari Alur Layanan
                 </a>
             </div>
@@ -237,19 +299,19 @@
                         <span class="text-[11px] font-extrabold uppercase tracking-wider text-ripeMalinka block mb-1">Agenda Terkini</span>
                         <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-darkEclipse">Katalog Acara Pilihan</h2>
                     </div>
-                    <a href="{{ route('login') }}" class="text-xs font-bold text-electricBlue hover:underline shrink-0">Lihat Semua →</a>
+                    <a href="{{ route('events.index') }}" class="text-xs font-bold text-electricBlue hover:underline shrink-0">Lihat Semua →</a>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @forelse (($events ?? collect()) as $event)
                     @php
                     $chip = [
-                    'bg-electricBlue/15 text-electricBlue',
-                    'bg-ripeMalinka/15 text-ripeMalinka',
-                    'bg-cream text-darkEclipse',
+                        'bg-electricBlue/15 text-electricBlue',
+                        'bg-ripeMalinka/15 text-ripeMalinka',
+                        'bg-cream text-darkEclipse',
                     ][$loop->index % 3];
                     @endphp
-                    <div class="bg-white p-5 rounded-2xl border border-warm shadow-sm hover:border-electricBlue transition duration-200 flex flex-col justify-between gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-warm shadow-sm card-interactive flex flex-col justify-between gap-4">
                         <div>
                             <div class="flex items-center justify-between">
                                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md {{ $chip }}">{{ $event->category->name ?? 'Acara' }}</span>
@@ -265,7 +327,7 @@
                                 <div><i class="fa-solid fa-location-dot mr-2 text-darkEclipse"></i>{{ \Illuminate\Support\Str::limit($event->location, 40) }}</div>
                             </div>
                         </div>
-                        <a href="{{ route('login') }}" class="block text-center w-full py-2.5 rounded-full bg-electricBlue hover:bg-[#187bcd] text-white text-xs font-bold transition shadow-sm glow-blue">
+                        <a href="{{ route('events.show', $event->slug) }}" class="block text-center w-full py-2.5 rounded-full bg-electricBlue hover:bg-[#187bcd] text-white text-xs font-bold transition shadow-sm glow-blue transform hover:-translate-y-0.5">
                             Lihat Detail →
                         </a>
                     </div>
@@ -287,8 +349,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-
-                    <div class="bg-surface rounded-3xl p-8 border border-warm space-y-6">
+                    <div class="bg-surface rounded-3xl p-8 border border-warm space-y-6 card-interactive">
                         <div class="w-12 h-12 rounded-2xl bg-electricBlue/15 text-electricBlue flex items-center justify-center text-xl">
                             <i class="fa-solid fa-graduation-cap"></i>
                         </div>
@@ -304,7 +365,7 @@
                         </ul>
                     </div>
 
-                    <div class="bg-surface rounded-3xl p-8 border border-warm space-y-6">
+                    <div class="bg-surface rounded-3xl p-8 border border-warm space-y-6 card-interactive">
                         <div class="w-12 h-12 rounded-2xl bg-ripeMalinka/15 text-ripeMalinka flex items-center justify-center text-xl">
                             <i class="fa-solid fa-users-gear"></i>
                         </div>
@@ -331,17 +392,17 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-7 rounded-2xl border border-warm shadow-sm hover:border-electricBlue transition duration-200 space-y-4">
+                <div class="bg-white p-7 rounded-2xl border border-warm shadow-sm card-interactive space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-electricBlue/15 text-electricBlue flex items-center justify-center text-lg"><i class="fa-solid fa-compass"></i></div>
                     <h3 class="text-base font-extrabold text-darkEclipse">Katalog Acara Terpadu</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pencarian cepat berdasarkan bidang minat: teknologi informasi, kewirausahaan, seni budaya, riset ilmiah, hingga kepanitiaan.</p>
                 </div>
-                <div class="bg-white p-7 rounded-2xl border border-warm shadow-sm hover:border-ripeMalinka transition duration-200 space-y-4">
+                <div class="bg-white p-7 rounded-2xl border border-warm shadow-sm card-interactive space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-ripeMalinka/15 text-ripeMalinka flex items-center justify-center text-lg"><i class="fa-solid fa-ticket"></i></div>
                     <h3 class="text-base font-extrabold text-darkEclipse">Tiket & Presensi Digital</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">E-ticket terbit otomatis begitu pendaftaran dikonfirmasi, lengkap dengan QR Code untuk validasi kehadiran di pintu masuk.</p>
                 </div>
-                <div class="bg-white p-7 rounded-2xl border border-warm shadow-sm hover:border-amber transition duration-200 space-y-4">
+                <div class="bg-white p-7 rounded-2xl border border-warm shadow-sm card-interactive space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-cream text-amberDark flex items-center justify-center text-lg"><i class="fa-regular fa-id-card"></i></div>
                     <h3 class="text-base font-extrabold text-darkEclipse">Profil Mahasiswa Mandiri</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Kelola data diri, NPM, jurusan, semester, nomor kontak, serta foto profil secara mandiri dan aman.</p>
@@ -359,11 +420,11 @@
                 </div>
                 <div class="relative">
                     @auth
-                    <a href="{{ Auth::user()->role === 'student' ? route('profile.show') : (Auth::user()->role === 'organizer' ? route('organisasi.dashboard') : route('admin.dashboard')) }}" class="inline-block px-8 py-3.5 rounded-full text-sm font-bold bg-electricBlue text-white hover:bg-[#187bcd] transition shadow-md glow-blue">
+                    <a href="{{ Auth::user()->role === 'student' ? route('profile.show') : (Auth::user()->role === 'organizer' ? route('organisasi.dashboard') : route('admin.dashboard')) }}" class="inline-block px-8 py-3.5 rounded-full text-sm font-bold bg-electricBlue text-white hover:bg-[#187bcd] transition shadow-md glow-blue transform hover:-translate-y-0.5">
                         {{ Auth::user()->role === 'student' ? 'Buka Profil Saya' : 'Buka Dashboard' }}
                     </a>
                     @else
-                    <a href="{{ route('register') }}" class="inline-block px-8 py-3.5 rounded-full text-sm font-bold bg-electricBlue text-white hover:bg-[#187bcd] transition shadow-md glow-blue">
+                    <a href="{{ route('register') }}" class="inline-block px-8 py-3.5 rounded-full text-sm font-bold bg-electricBlue text-white hover:bg-[#187bcd] transition shadow-md glow-blue transform hover:-translate-y-0.5">
                         Daftar Akun Baru
                     </a>
                     @endauth
@@ -373,10 +434,9 @@
 
     </main>
 
-    <footer id="tentang" class="bg-darkEclipse text-white scroll-mt-20">
+    <footer class="bg-darkEclipse text-white scroll-mt-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-
                 <div class="space-y-3">
                     <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5">
                         <img src="{{ asset('images/univents-logo.png') }}" alt="Univents" class="h-8 w-auto object-contain bg-white rounded-md p-1">
@@ -420,6 +480,7 @@
             </div>
         </div>
     </footer>
+
 </body>
 
 </html>

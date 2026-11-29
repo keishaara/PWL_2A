@@ -189,7 +189,6 @@
         </main>
     </div>
 @include('mahasiswa.partials.footer')
-
 </body>
 
 </html>

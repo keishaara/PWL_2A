@@ -328,7 +328,18 @@
     </div>
 
     @include('organisasi.partials.footer')
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.from(".grid > div, table tbody tr", {
+                opacity: 0,
+                y: 15,
+                duration: 0.45,
+                stagger: 0.05,
+                ease: "power2.out"
+            });
+        });
+    </script>
 </body>
 
 </html>
