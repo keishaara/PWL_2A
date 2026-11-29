@@ -283,12 +283,6 @@
 
         </main>
     </div>
-
-    <footer class="w-full bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-12">
-        <div class="max-w-7xl mx-auto px-4">
-            &copy; {{ date('Y') }} Evently (Univents). Monitoring Transaksi Global Perputaran Keuangan Kampus.
-        </div>
-    </footer>
     @include('admin.partials.footer')
 </body>
 </html>

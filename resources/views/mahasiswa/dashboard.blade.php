@@ -44,107 +44,108 @@
 
     @include('mahasiswa.partials.header', ['title' => 'Dashboard'])
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
+    <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
 
         @include('mahasiswa.partials.sidebar', ['active' => 'dashboard'])
 
-        <main class="flex-1 min-w-0 space-y-5">
+        <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8 space-y-5">
+            <div class="max-w-6xl mx-auto space-y-5">
 
-            <div class="bg-[#121E38] text-white rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-md border border-slate-700/40">
-                <div
-                    class="absolute -top-16 -right-16 w-64 h-64 bg-[#1E90FF]/15 rounded-full blur-2xl pointer-events-none">
-                </div>
-                <div
-                    class="absolute -bottom-16 -left-16 w-64 h-64 bg-brand-coral/15 rounded-full blur-2xl pointer-events-none">
-                </div>
+                <div class="bg-[#121E38] text-white rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-md border border-slate-700/40">
+                    <div
+                        class="absolute -top-16 -right-16 w-64 h-64 bg-[#1E90FF]/15 rounded-full blur-2xl pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-16 -left-16 w-64 h-64 bg-brand-coral/15 rounded-full blur-2xl pointer-events-none">
+                    </div>
 
-                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                    <div>
-                        <!-- <span
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div>
+                            <!-- <span
                             class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-[#1E90FF] border border-white/15 mb-3">
                             🎓 Mahasiswa Aktif
                         </span> -->
-                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                            Selamat Datang, {{ Auth::user()->name }}! 👋
-                        </h1>
-                        <!-- <p class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-xl">
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Selamat Datang, {{ Auth::user()->name }}! 👋
+                            </h1>
+                            <!-- <p class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-xl">
                             {{ Auth::user()->major ?? 'Program Studi Mahasiswa' }} &bull; NPM:
                             {{ Auth::user()->npm ?? '-' }}
                         </p> -->
-                    </div>
+                        </div>
 
-                    <!-- <a href="{{ route('events.index') }}"
+                        <!-- <a href="{{ route('events.index') }}"
                         class="px-5 py-3 rounded-xl bg-brand-coral text-white text-xs sm:text-sm font-bold hover:bg-[#e04d59] transition shadow-lg shadow-brand-coral/30 inline-flex items-center justify-center gap-2 shrink-0">
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <span>Jelajahi Acara</span>
                     </a> -->
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div
-                    class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                    <div>
-                        <span class="text-xs font-semibold text-slate-500">Acara Tersedia</span>
-                        <h3 class="text-2xl font-black text-brand-navy mt-1">{{ $totalEvents }}</h3>
-                        <span
-                            class="text-[10px] font-bold text-[#1E90FF] bg-[#14213D] px-2 py-0.5 rounded-full mt-1 inline-block">Siap
-                            Diikuti</span>
                     </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <div
-                        class="w-12 h-12 rounded-2xl bg-[#1E90FF]/15 text-[#1E90FF] flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-calendar-check"></i>
+                        class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500">Acara Tersedia</span>
+                            <h3 class="text-2xl font-black text-brand-navy mt-1">{{ $totalEvents }}</h3>
+                            <span
+                                class="text-[10px] font-bold text-[#1E90FF] bg-[#14213D] px-2 py-0.5 rounded-full mt-1 inline-block">Siap
+                                Diikuti</span>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-[#1E90FF]/15 text-[#1E90FF] flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
                     </div>
-                </div>
 
-                <div
-                    class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                    <div>
-                        <span class="text-xs font-semibold text-slate-500">Kategori Minat</span>
-                        <h3 class="text-2xl font-black text-brand-navy mt-1">{{ $totalCategories }}</h3>
-                        <span class="text-[10px] text-slate-400 mt-1 inline-block">Topik Kampus</span>
-                    </div>
                     <div
-                        class="w-12 h-12 rounded-2xl bg-brand-amber/30 text-brand-navy flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-layer-group"></i>
+                        class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500">Kategori Minat</span>
+                            <h3 class="text-2xl font-black text-brand-navy mt-1">{{ $totalCategories }}</h3>
+                            <span class="text-[10px] text-slate-400 mt-1 inline-block">Topik Kampus</span>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-brand-amber/30 text-brand-navy flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500">Kelengkapan Profil</span>
+                            <h3 class="text-2xl font-black text-brand-navy mt-1">
+                                {{ Auth::user()->npm && Auth::user()->major ? 'Lengkap' : 'Belum' }}
+                            </h3>
+                            <a href="{{ route('profile.show') }}"
+                                class="text-[10px] font-bold text-brand-coral hover:underline mt-1 inline-block">
+                                Perbarui Data &rarr;
+                            </a>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-brand-coral/20 text-brand-coral flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
                     </div>
                 </div>
 
-                <div
-                    class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-                    <div>
-                        <span class="text-xs font-semibold text-slate-500">Kelengkapan Profil</span>
-                        <h3 class="text-2xl font-black text-brand-navy mt-1">
-                            {{ Auth::user()->npm && Auth::user()->major ? 'Lengkap' : 'Belum' }}
-                        </h3>
-                        <a href="{{ route('profile.show') }}"
-                            class="text-[10px] font-bold text-brand-coral hover:underline mt-1 inline-block">
-                            Perbarui Data &rarr;
+
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-brand-navy">Rekomendasi Kegiatan Kampus</h2>
+                            <p class="text-xs text-slate-500">Acara yang akan berlangsung dalam waktu dekat.</p>
+                        </div>
+                        <a href="{{ route('events.index') }}"
+                            class="text-xs font-bold text-brand-coral hover:underline flex items-center gap-1">
+                            <span>Lihat Semua</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>
-                    <div
-                        class="w-12 h-12 rounded-2xl bg-brand-coral/20 text-brand-coral flex items-center justify-center text-xl font-bold">
-                        <i class="fa-solid fa-id-card"></i>
-                    </div>
-                </div>
-            </div>
 
-
-            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-5">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 class="text-lg font-bold text-brand-navy">Rekomendasi Kegiatan Kampus</h2>
-                        <p class="text-xs text-slate-500">Acara yang akan berlangsung dalam waktu dekat.</p>
-                    </div>
-                    <a href="{{ route('events.index') }}"
-                        class="text-xs font-bold text-brand-coral hover:underline flex items-center gap-1">
-                        <span>Lihat Semua</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    @forelse ($events as $event)
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        @forelse ($events as $event)
                         <div
                             class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col justify-between hover:border-[#1E90FF] transition duration-200 group shadow-sm">
                             <div>
@@ -177,19 +178,17 @@
                                 </a>
                             </div>
                         </div>
-                    @empty
+                        @empty
                         <div class="col-span-3 text-center py-10 text-slate-400 text-xs">
                             Belum ada acara yang tersedia saat ini.
                         </div>
-                    @endforelse
+                        @endforelse
+                    </div>
                 </div>
             </div>
-
         </main>
-
     </div>
-
-    @include('mahasiswa.partials.footer')
+@include('mahasiswa.partials.footer')
 
 </body>
 

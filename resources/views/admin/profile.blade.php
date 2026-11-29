@@ -62,20 +62,6 @@
             </div>
             @endif
 
-            @if(session('success_password'))
-            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between text-sm shadow-sm mb-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-lock text-xs"></i>
-                    </div>
-                    <span class="font-medium">{{ session('success_password') }}</span>
-                </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-emerald-600 hover:text-emerald-900">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            @endif
-
             @if($errors->any())
             <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm shadow-sm mb-6">
                 <div class="flex items-start gap-3">
@@ -187,60 +173,6 @@
                     </div>
                 </form>
             </div>
-
-            <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm">
-                <div class="border-b border-slate-100 pb-4 mb-6">
-                    <h3 class="text-lg font-bold text-brand-navy flex items-center gap-2">
-                        <i class="fa-solid fa-key text-brand-amber"></i>
-                        Ganti Kata Sandi
-                    </h3>
-                    <p class="text-xs text-slate-500 mt-1">Perbarui kata sandi akun Anda secara berkala.</p>
-                </div>
-
-                <form method="POST" action="{{ route('admin.profile.password') }}" class="space-y-4">
-                    @csrf
-                    @method('PUT')
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi Saat Ini</label>
-                            <input
-                                type="password"
-                                name="current_password"
-                                required
-                                placeholder="Masukkan kata sandi lama"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-navy focus:ring-1 focus:ring-brand-navy transition">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi Baru</label>
-                            <input
-                                type="password"
-                                name="password"
-                                required
-                                placeholder="Minimal 8 karakter"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-navy focus:ring-1 focus:ring-brand-navy transition">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Konfirmasi Kata Sandi Baru</label>
-                            <input
-                                type="password"
-                                name="password_confirmation"
-                                required
-                                placeholder="Ulangi kata sandi baru"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-navy focus:ring-1 focus:ring-brand-navy transition">
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex justify-end">
-                        <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
-                            Perbarui Kata Sandi
-                        </button>
-                    </div>
-                </form>
-            </div>
-
         </main>
     </div>
     @include('admin.partials.footer')

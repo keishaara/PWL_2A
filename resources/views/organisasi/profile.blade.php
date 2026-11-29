@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     @include('organisasi.partials.head')
     <title>Profil Organisasi - Univents</title>
 </head>
+
 <body class="bg-brand-warmBg text-brand-navy antialiased min-h-screen flex flex-col justify-between">
 
     @include('organisasi.partials.header', ['title' => 'Profil Organisasi'])
@@ -155,7 +157,11 @@
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-100 flex justify-end">
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <button type="button" onclick="togglePasswordCard()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                            <i class="fa-solid fa-key text-amber-500"></i>
+                            <span id="btnPasswordText">Ganti Kata Sandi</span>
+                        </button>
                         <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-brand-blue hover:bg-[#1a7fe8] text-white transition shadow-md shadow-blue-500/20">
                             <i class="fa-solid fa-floppy-disk"></i>
                             <span>Simpan Perubahan</span>
@@ -164,7 +170,7 @@
                 </form>
             </div>
 
-            <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm">
+            <div id="cardGantiPassword" class="hidden mt-8 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm">
                 <div class="border-b border-slate-100 pb-4 mb-6">
                     <h3 class="text-base font-bold text-brand-navy flex items-center gap-2">
                         <i class="fa-solid fa-key text-amber-500"></i>
@@ -256,6 +262,24 @@
             }
         }
 
+        function togglePasswordCard() {
+            const card = document.getElementById('cardGantiPassword');
+            const btnText = document.getElementById('btnPasswordText');
+            if (!card) return;
+            const isHidden = card.classList.contains('hidden');
+            if (isHidden) {
+                card.classList.remove('hidden');
+                if (btnText) btnText.textContent = 'Tutup Ganti Sandi';
+                card.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            } else {
+                card.classList.add('hidden');
+                if (btnText) btnText.textContent = 'Ganti Kata Sandi';
+            }
+        }
+
         function togglePasswordVisibility(fieldId, button) {
             const field = document.getElementById(fieldId);
             const icon = button.querySelector('i');
@@ -272,4 +296,5 @@
     </script>
 
 </body>
+
 </html>

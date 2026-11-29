@@ -1,7 +1,6 @@
 @php
     $items = [
-        'events'        => ['Acara Saya', route('organisasi.dashboard'), 'fa-calendar-days'],
-        'create_event'  => ['Buat Acara Baru', route('organisasi.events.create'), 'fa-circle-plus'],
+        'events' => ['Dashboard Organisasi', route('organisasi.dashboard'), 'fa-gauge-high'],        'create_event'  => ['Buat Acara Baru', route('organisasi.events.create'), 'fa-circle-plus'],
         'payments'      => ['Verifikasi Pembayaran', route('organisasi.payments.index'), 'fa-receipt'],
         'attendance'    => ['Presensi Hari-H', route('organisasi.attendance.index'), 'fa-user-check'],
         'reviews'       => ['Rekap Ulasan', route('organisasi.reviews.index'), 'fa-star'],
@@ -46,19 +45,36 @@
     function toggleOrganisasiSidebar() {
         const sidebar = document.getElementById('organisasiSidebar');
         const overlay = document.getElementById('organisasiSidebarOverlay');
-        if (!sidebar || !overlay) return;
-        const willOpen = sidebar.classList.contains('-translate-x-full');
+        if (!sidebar) return;
 
-        if (willOpen) {
-            sidebar.classList.remove('-translate-x-full');
-            overlay.classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
+        const isDesktop = window.innerWidth >= 768;
+
+        if (isDesktop) {
+            // Sembunyikan sidebar di Desktop agar halaman otomatis melebar!
+            sidebar.classList.toggle('md:hidden');
+            const isHidden = sidebar.classList.contains('md:hidden');
+            localStorage.setItem('univents_org_sidebar_collapsed', isHidden ? '1' : '0');
         } else {
-            sidebar.classList.add('-translate-x-full');
-            overlay.classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
+            // Mode drawer di mobile (HP)
+            const willOpen = sidebar.classList.contains('-translate-x-full');
+            if (willOpen) {
+                sidebar.classList.remove('-translate-x-full');
+                if (overlay) overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                if (overlay) overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
         }
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const sidebar = document.getElementById('organisasiSidebar');
+        if (sidebar && window.innerWidth >= 768 && localStorage.getItem('univents_org_sidebar_collapsed') === '1') {
+            sidebar.classList.add('md:hidden');
+        }
+    });
 
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
