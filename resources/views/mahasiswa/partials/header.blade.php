@@ -4,10 +4,12 @@
             <button type="button" onclick="toggleStudentSidebar()" title="Klik untuk Buka/Tutup Sidebar" class="focus:outline-none hover:scale-105 transition">
                 <img src="{{ asset('images/univents-logo.png') }}" alt="Univents" class="h-8 w-auto object-contain">
             </button>
-            <a href="{{ route('dashboard') }}" class="text-xl font-extrabold tracking-tight text-white hover:opacity-90 transition">
+            <a href="{{ Auth::check() ? route('dashboard') : url('/') }}" class="text-xl font-extrabold tracking-tight text-white hover:opacity-90 transition">
                 Uni<span class="text-[#1E90FF]">vents</span>
             </a>
+            @auth
             <span class="hidden sm:inline-block ml-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#1E90FF]/20 text-[#1E90FF] border border-[#1E90FF]/30 uppercase tracking-wider">Mahasiswa</span>
+            @endauth
             @if(isset($title) && $title)
             <div class="hidden sm:block h-5 w-[1px] bg-white/20 ml-1"></div>
             <span class="hidden sm:inline-block text-xs font-semibold text-[#1E90FF]">{{ $title }}</span>

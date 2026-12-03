@@ -130,8 +130,7 @@
                                             </div>
                                             @endif
                                             <div>
-                                                <a href="{{ route('events.show', $event->slug) }}" target="_blank" class="font-bold text-brand-navy hover:text-brand-coral transition text-sm flex items-center gap-1">
-                                                    {{ $event->title }}
+                                                <a href="{{ route('admin.events.show', $event->id) }}" class="font-bold text-brand-navy hover:text-brand-coral transition text-sm flex items-center gap-1"> {{ $event->title }}
                                                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
                                                 </a>
                                                 <p class="text-[11px] text-slate-400 mt-0.5">

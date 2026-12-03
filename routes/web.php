@@ -29,17 +29,16 @@ Route::get('/', function () {
     return view('welcome', compact('events'));
 });
 
-Route::get('/register', function () {
-    return view('auth.register');
-})->name('register');
+Route::middleware('guest')->group(function () {
+    Route::get('/register', function () {
+        return view('auth.register');
+    })->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 
-Route::post('/register', [AuthController::class, 'register'])
-    ->name('register.store');
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+});
 
-Route::get('/login', [AuthController::class, 'showLoginForm'])
-    ->name('login');
-Route::post('/login', [AuthController::class, 'login'])
-    ->name('login.store');
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 Route::post('/session/keep-alive', [AuthController::class, 'keepAlive'])
@@ -56,7 +55,7 @@ Route::get('/dashboard', function () {
     $totalCategories = Category::count();
 
     return view('mahasiswa.dashboard', compact('events', 'totalEvents', 'totalCategories'));
-})->middleware('auth')->name('dashboard');
+})->middleware(['auth', 'student'])->name('dashboard');
 
 Route::get('/events', [EventController::class, 'index'])
     ->name('events.index');

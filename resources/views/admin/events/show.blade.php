@@ -45,8 +45,7 @@
             <div class="max-w-6xl mx-auto space-y-6">
 
                 <div class="mb-6">
-                    <a href="{{ url()->previous() }}"
-                        class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-brand-coral mb-4">
+                    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-brand-coral mb-4">
                         <i class="fa-solid fa-arrow-left"></i>
                         Kembali
                     </a>

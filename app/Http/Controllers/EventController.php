@@ -11,6 +11,12 @@ class EventController extends Controller
 {
     public function index(Request $request)
     {
+        if (Auth::check() && Auth::user()->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+        if (Auth::check() && Auth::user()->role === 'organizer') {
+            return redirect()->route('organisasi.dashboard');
+        }
         $categories = Category::all();
 
         $query = Event::with(['category', 'organization'])
@@ -42,6 +48,10 @@ class EventController extends Controller
 
     public function show($slug)
     {
+        if (Auth::check() && Auth::user()->role === 'admin') {
+            $ev = Event::where('slug', $slug)->firstOrFail();
+            return redirect()->route('admin.events.show', $ev->id);
+        }
         $event = Event::with(['category', 'organization.user', 'registrations'])
             ->where('slug', $slug)
             ->where('status', 'approved')

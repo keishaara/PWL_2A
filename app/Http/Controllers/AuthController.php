@@ -32,11 +32,11 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $user = Auth::user();
             if ($user->role === 'admin') {
-                return redirect()->intended('/admin/dashboard');
+                return redirect()->route('admin.dashboard');
             } elseif ($user->role === 'organizer') {
-                return redirect()->intended('/organisasi/dashboard');
+                return redirect()->route('organisasi.dashboard');
             }
-            return redirect()->intended('/dashboard');
+            return redirect()->route('dashboard');
         }
         return back()->withErrors([
             'email' => 'Email atau password yang Anda masukkan salah.',

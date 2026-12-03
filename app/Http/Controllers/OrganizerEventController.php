@@ -124,6 +124,10 @@ class OrganizerEventController extends Controller
         $user = Auth::user();
         $event = Event::where('organization_id', $user->organization->id)->findOrFail($id);
 
+        if ($event->status === 'approved') {
+            return redirect()->route('organisasi.dashboard')->with('error', 'Acara yang telah disetujui Admin tidak dapat diubah atau dihapus.');
+        }
+
         $request->validate([
             'title'               => 'required|string|max:255',
             'category_id'         => 'required|exists:categories,id',
@@ -132,7 +136,7 @@ class OrganizerEventController extends Controller
             'start_date'          => 'required|date',
             'end_date'            => 'required|date|after_or_equal:start_date',
             'quota'               => 'required|integer|min:1',
-            'banner'              => 'required|image|mimes:jpeg,png,jpg|max:3072',
+            'banner'              => 'nullable|image|mimes:jpeg,png,jpg|max:3072',
             'is_paid'             => 'required|in:0,1',
             'price'               => 'required_if:is_paid,1|nullable|numeric|min:0',
             'bank_name'           => 'required_if:is_paid,1|nullable|string|max:100',
@@ -163,10 +167,6 @@ class OrganizerEventController extends Controller
             'bank_account_holder' => $request->is_paid == '1' ? $request->bank_account_holder : null,
         ]);
 
-        if ($event->status === 'approved') {
-            return redirect()->route('organisasi.dashboard')->with('error', 'Acara yang telah disetujui Admin tidak dapat diubah atau dihapus.');
-        }
-
         return redirect()->route('organisasi.dashboard')->with('success', 'Data acara berhasil diperbarui!');
     }
 
@@ -175,15 +175,15 @@ class OrganizerEventController extends Controller
         $user = Auth::user();
         $event = Event::where('organization_id', $user->organization->id)->findOrFail($id);
 
+        if ($event->status === 'approved') {
+            return redirect()->route('organisasi.dashboard')->with('error', 'Acara yang telah disetujui Admin tidak dapat diubah atau dihapus.');
+        }
+
         if ($event->banner && Storage::disk('public')->exists($event->banner)) {
             Storage::disk('public')->delete($event->banner);
         }
 
         $event->delete();
-
-        if ($event->status === 'approved') {
-            return redirect()->route('organisasi.dashboard')->with('error', 'Acara yang telah disetujui Admin tidak dapat diubah atau dihapus.');
-        }
 
         return redirect()->route('organisasi.dashboard')->with('success', 'Acara berhasil dihapus.');
     }

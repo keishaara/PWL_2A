@@ -47,8 +47,9 @@
 
     <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
 
+        @if(Auth::check() && Auth::user()->role === 'student')
         @include('mahasiswa.partials.sidebar', ['active' => 'events'])
-
+        @endif
         <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
             <div class="max-w-6xl mx-auto space-y-6">
 
@@ -107,7 +108,7 @@
 
                         <div>
                             <div class="relative h-40 w-full overflow-hidden bg-slate-100">
-                                <img src="{{ $event->banner ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600' }}"
+                                <img src="{{ $event->banner_url ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600' }}"
                                     alt="{{ $event->title }}"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                                 <span
@@ -115,7 +116,7 @@
                                     {{ $event->category->name }}
                                 </span>
 
-                                @auth
+                                @if(Auth::check() && Auth::user()->role === 'student')
                                 <form action="{{ route('events.bookmark', $event->slug) }}" method="POST"
                                     class="absolute top-2.5 right-2.5" data-bookmark-form>
                                     @csrf
@@ -126,7 +127,7 @@
                                             class="{{ in_array($event->id, $bookmarkedIds) ? 'fa-solid' : 'fa-regular' }} fa-bookmark"></i>
                                     </button>
                                 </form>
-                                @endauth
+                                @endif
 
                                 <span
                                     class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/95 shadow-sm {{ $event->isPaid() ? 'text-brand-coral' : 'text-emerald-600' }}">

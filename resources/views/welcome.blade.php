@@ -59,10 +59,12 @@
                 transform: scale(0.96);
                 box-shadow: 0 0 0 0 rgba(30, 144, 255, 0.6);
             }
+
             70% {
                 transform: scale(1);
                 box-shadow: 0 0 0 9px rgba(30, 144, 255, 0);
             }
+
             100% {
                 transform: scale(0.96);
                 box-shadow: 0 0 0 0 rgba(30, 144, 255, 0);
@@ -88,23 +90,31 @@
 
         .skeleton-shimmer::after {
             position: absolute;
-            top: 0; right: 0; bottom: 0; left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
             transform: translateX(-100%);
-            background-image: linear-gradient(
-                90deg,
-                rgba(255, 255, 255, 0) 0,
-                rgba(255, 255, 255, 0.4) 20%,
-                rgba(255, 255, 255, 0.7) 60%,
-                rgba(255, 255, 255, 0)
-            );
+            background-image: linear-gradient(90deg,
+                    rgba(255, 255, 255, 0) 0,
+                    rgba(255, 255, 255, 0.4) 20%,
+                    rgba(255, 255, 255, 0.7) 60%,
+                    rgba(255, 255, 255, 0));
             animation: shimmer 1.8s infinite;
             content: '';
         }
 
         /* Smooth Floating Animation */
         @keyframes floaty {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
         }
 
         .floaty {
@@ -121,6 +131,7 @@
                 opacity: 0;
                 transform: translateY(18px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -134,6 +145,7 @@
         .card-interactive {
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         .card-interactive:hover {
             transform: translateY(-4px);
             box-shadow: 0 12px 28px -6px rgba(20, 33, 61, 0.1);
@@ -166,9 +178,9 @@
                 </a>
                 <a href="{{ route('dashboard') }}" class="px-5 py-2.5 rounded-full bg-darkEclipse hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm">Dashboard Mahasiswa</a>
                 @elseif(Auth::user()->role === 'organizer')
-                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+                <a href="{{ route('organisasi.profile') }}" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-full transition">
                     <i class="fa-solid fa-building-columns text-electricBlue"></i> {{ Auth::user()->name }}
-                </span>
+                </a>
                 <a href="{{ route('organisasi.dashboard') }}" class="px-5 py-2.5 rounded-full bg-darkEclipse hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm">Dashboard Ormawa</a>
                 @else
                 <a href="{{ route('admin.dashboard') }}" class="px-5 py-2.5 rounded-full bg-darkEclipse hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm">Dashboard Admin</a>
@@ -306,9 +318,9 @@
                     @forelse (($events ?? collect()) as $event)
                     @php
                     $chip = [
-                        'bg-electricBlue/15 text-electricBlue',
-                        'bg-ripeMalinka/15 text-ripeMalinka',
-                        'bg-cream text-darkEclipse',
+                    'bg-electricBlue/15 text-electricBlue',
+                    'bg-ripeMalinka/15 text-ripeMalinka',
+                    'bg-cream text-darkEclipse',
                     ][$loop->index % 3];
                     @endphp
                     <div class="bg-white p-5 rounded-2xl border border-warm shadow-sm card-interactive flex flex-col justify-between gap-4">
