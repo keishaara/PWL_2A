@@ -101,7 +101,7 @@
                     <div class="mb-2 flex items-center gap-3">
                         {{-- Gambar ini id-nya kita kasih "editBannerPreview" supaya bisa otomatis berganti --}}
                         <img id="editBannerPreview"
-                            src="{{ $event->banner_url ? $event->banner_url : asset('images/univents-logo.png') }}"
+                            src="{{ $event->banner_url ?? asset('images/univents-logo.png') }}"
                             class="w-20 h-20 rounded-xl object-cover border border-slate-200 shadow-sm">
                         <span class="text-[11px] text-slate-400">Pratinjau poster acara</span>
                     </div>

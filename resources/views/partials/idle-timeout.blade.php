@@ -49,21 +49,9 @@
 </div>
 
 <script>
-<<<<<<< HEAD
-    (function () {
-        const BATAS_IDLE_MS  = 60 * 1000 * 15; 
-        const HITUNG_MUNDUR  = 30 * 1000; 
-        
-        const KEEP_ALIVE_URL = @json(route('session.keep-alive'));
-        const LOGOUT_URL     = @json(route('logout'));
-        const LOGIN_URL      = @json(route('login'));
-        const CSRF_TOKEN     = @json(csrf_token());
-        const STORAGE_KEY    = 'univents:lastActivity';
-=======
     (function() {
         const BATAS_IDLE_MS = 600000 * 1000;
         const HITUNG_MUNDUR = 30 * 1000;
->>>>>>> a9de101ddffbe198577d6f1e0dfd0a5d20421422
 
         const KEEP_ALIVE_URL = "{{ route('session.keep-alive') }}";
         const LOGOUT_URL = "{{ route('logout') }}";

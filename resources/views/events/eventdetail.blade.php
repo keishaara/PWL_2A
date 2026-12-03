@@ -42,24 +42,26 @@
 </head>
 
 <body class="bg-[#F8F6F1] text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+    @php $role = $role ?? 'mahasiswa'; @endphp
+
     @include('mahasiswa.partials.toast')
 
-    @if(Auth::check() && Auth::user()->role === 'organizer')
-    @include('organisasi.partials.header', ['title' => 'Detail Acara'])
+    @if($role === 'organisasi' || (Auth::check() && Auth::user()->role === 'organizer'))
+        @include('organisasi.partials.header', ['title' => 'Pratinjau Acara'])
     @elseif(Auth::check() && Auth::user()->role === 'admin')
-    @include('admin.partials.header', ['title' => 'Detail Acara'])
+        @include('admin.partials.header', ['title' => 'Detail Acara'])
     @else
-    @include('mahasiswa.partials.header', ['title' => 'Detail Acara'])
+        @include('mahasiswa.partials.header', ['title' => 'Detail Acara'])
     @endif
 
     <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
 
-        @if(Auth::check() && Auth::user()->role === 'organizer')
-        @include('organisasi.partials.sidebar', ['active' => 'events'])
+        @if($role === 'organisasi' || (Auth::check() && Auth::user()->role === 'organizer'))
+            @include('organisasi.partials.sidebar', ['active' => 'events'])
         @elseif(Auth::check() && Auth::user()->role === 'admin')
-        @include('admin.partials.sidebar', ['active' => 'verification'])
+            @include('admin.partials.sidebar', ['active' => 'verification'])
         @elseif(Auth::check() && Auth::user()->role === 'student')
-        @include('mahasiswa.partials.sidebar', ['active' => 'events'])
+            @include('mahasiswa.partials.sidebar', ['active' => 'events'])
         @endif
 
         <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
@@ -105,7 +107,8 @@
                     <div class="lg:col-span-2 space-y-6">
 
                         <div class="relative rounded-3xl overflow-hidden shadow-lg bg-slate-900 border border-slate-200">
-                            <img src="{{ $event->banner_url ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000' }}" alt="{{ $event->title }}" class="w-full h-80 sm:h-96 object-cover">
+                            <img src="{{ $event->banner_url ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000' }}"
+                                alt="{{ $event->title }}" class="w-full h-80 sm:h-96 object-cover">
                             <span
                                 class="absolute top-4 left-4 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#14213D]/90 text-white backdrop-blur-md border border-white/20">
                                 {{ $event->category->name }}
@@ -194,7 +197,33 @@
                                 </div>
                             </div>
 
-                            @if(Auth::check() && Auth::user()->role === 'student')
+                            @if($role === 'organisasi' || (Auth::check() && Auth::user()->role === 'organizer'))
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2.5">
+                                <p class="text-xs text-slate-600">
+                                    <i class="fa-solid fa-eye mr-1"></i>
+                                    Ini pratinjau halaman acara. Tombol daftar dan simpan hanya tampil untuk mahasiswa.
+                                </p>
+                                @if($event->organization && $event->organization->user_id === Auth::id())
+                                <a href="{{ route('organisasi.events.participants', $event->id) }}"
+                                    class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-slate-800 transition">
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>Lihat Daftar Peserta</span>
+                                </a>
+                                @else
+                                <a href="{{ route('organisasi.dashboard') }}"
+                                    class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-slate-800 transition">
+                                    <i class="fa-solid fa-gauge-high"></i>
+                                    <span>Kembali ke Dashboard Organisasi</span>
+                                </a>
+                                @endif
+                            </div>
+                            @elseif(Auth::check() && Auth::user()->role === 'admin')
+                            <a href="{{ route('admin.events.show', $event->id) }}"
+                                class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-slate-800 transition">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Buka Panel Verifikasi Admin</span>
+                            </a>
+                            @elseif(Auth::check() && Auth::user()->role === 'student')
                             @php
                             $userReg = $event->registrations->where('user_id', Auth::id())->where('status', '!=', 'cancelled')->first();
                             @endphp
@@ -226,6 +255,11 @@
                                     @endif
                                 </div>
                             </div>
+                            @elseif($event->end_date->isPast())
+                            <button disabled
+                                class="w-full py-3.5 px-4 rounded-xl bg-slate-300 text-slate-500 font-bold text-sm cursor-not-allowed">
+                                Acara Sudah Selesai
+                            </button>
                             @elseif ($remainingQuota > 0)
                             <form action="{{ route('events.register', $event->slug) }}" method="POST">
                                 @csrf
@@ -251,29 +285,6 @@
                                     <span data-bookmark-label>{{ $isBookmarked ? 'Tersimpan' : 'Simpan Acara' }}</span>
                                 </button>
                             </form>
-                            @elseif(Auth::check() && Auth::user()->role === 'organizer')
-                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2.5">
-                                <span class="text-xs font-bold text-brand-navy block">Mode Pratinjau Penyelenggara</span>
-                                @if($event->organization && $event->organization->user_id === Auth::id())
-                                <a href="{{ route('organisasi.events.participants', $event->id) }}"
-                                    class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-slate-800 transition">
-                                    <i class="fa-solid fa-users"></i>
-                                    <span>Lihat Daftar Peserta</span>
-                                </a>
-                                @else
-                                <a href="{{ route('organisasi.dashboard') }}"
-                                    class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-slate-800 transition">
-                                    <i class="fa-solid fa-gauge-high"></i>
-                                    <span>Kembali ke Dashboard Organisasi</span>
-                                </a>
-                                @endif
-                            </div>
-                            @elseif(Auth::check() && Auth::user()->role === 'admin')
-                            <a href="{{ route('admin.events.show', $event->id) }}"
-                                class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-slate-800 transition">
-                                <i class="fa-solid fa-shield-halved"></i>
-                                <span>Buka Panel Verifikasi Admin</span>
-                            </a>
                             @else
                             <a href="{{ route('login') }}"
                                 class="w-full py-3.5 px-4 rounded-xl bg-[#14213D] text-white font-bold text-sm hover:bg-[#1E90FF] transition shadow-md flex items-center justify-center gap-2">
@@ -288,7 +299,7 @@
                                 </span>
 
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $event->organization->logo ?? 'https://images.unsplash.com/photo-1599305445_url671-ac291c95aaa9?w=100' }}"
+                                    <img src="{{ $event->organization->logo ?? 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=100' }}"
                                         alt="{{ $event->organization->name }}"
                                         class="h-12 w-12 rounded-2xl object-cover border border-slate-100">
                                     <div>
@@ -310,12 +321,12 @@
         </main>
     </div>
 
-    @if(Auth::check() && Auth::user()->role === 'organizer')
-    @include('organisasi.partials.footer')
+    @if($role === 'organisasi' || (Auth::check() && Auth::user()->role === 'organizer'))
+        @include('organisasi.partials.footer')
     @elseif(Auth::check() && Auth::user()->role === 'admin')
-    @include('admin.partials.footer')
+        @include('admin.partials.footer')
     @else
-    @include('mahasiswa.partials.footer')
+        @include('mahasiswa.partials.footer')
     @endif
 
 </body>

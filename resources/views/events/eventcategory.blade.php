@@ -73,14 +73,25 @@
                     </div>
                 </form>
 
+                <div class="flex items-center gap-2 text-xs font-bold">
+                    <a href="{{ route('events.index', array_filter(['category' => request('category'), 'q' => request('q')]) + ['tab' => 'upcoming']) }}"
+                        class="px-4 py-2 rounded-xl border transition {{ $tab === 'upcoming' ? 'bg-brand-blue text-white border-brand-blue' : 'bg-white text-slate-600 border-slate-200 hover:border-brand-blue' }}">
+                        <i class="fa-regular fa-calendar mr-1"></i> Akan Datang
+                    </a>
+                    <a href="{{ route('events.index', array_filter(['category' => request('category'), 'q' => request('q')]) + ['tab' => 'past']) }}"
+                        class="px-4 py-2 rounded-xl border transition {{ $tab === 'past' ? 'bg-brand-blue text-white border-brand-blue' : 'bg-white text-slate-600 border-slate-200 hover:border-brand-blue' }}">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Riwayat Acara
+                    </a>
+                </div>
+
                 <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-semibold scrollbar-none">
-                    <a href="{{ route('events.index', array_filter(['q' => request('q')])) }}"
+                    <a href="{{ route('events.index', array_filter(['q' => request('q')]) + ['tab' => $tab]) }}"
                         class="px-4 py-2 rounded-full border transition whitespace-nowrap {{ !request('category') ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-slate-600 border-slate-200 hover:border-brand-navy' }}">
                         Semua Acara
                     </a>
 
                     @foreach ($categories as $cat)
-                    <a href="{{ route('events.index', array_filter(['category' => $cat->slug, 'q' => request('q')])) }}"
+                    <a href="{{ route('events.index', array_filter(['category' => $cat->slug, 'q' => request('q')]) + ['tab' => $tab]) }}"
                         class="px-4 py-2 rounded-full border transition whitespace-nowrap {{ request('category') == $cat->slug ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-slate-600 border-slate-200 hover:border-brand-navy' }}">
                         {{ $cat->name }}
                     </a>
@@ -90,7 +101,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <h2 class="text-lg font-bold text-brand-navy">Daftar Kegiatan Tersedia</h2>
-                        <p class="text-xs text-slate-500">Menampilkan {{ $events->total() }} acara aktif</p>
+                        <p class="text-xs text-slate-500">Menampilkan {{ $events->total() }} {{ $tab === 'past' ? 'acara yang sudah selesai' : 'acara aktif' }}</p>
                     </div>
 
                     @if(request('q') || request('category'))

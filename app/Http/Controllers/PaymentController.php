@@ -54,6 +54,11 @@ class PaymentController extends Controller
                 ->where('status', '!=', 'cancelled')
                 ->count();
 
+            if ($event->end_date->isPast()) {
+                return redirect()->route('events.show', $event->slug)
+                    ->with('error', 'Pendaftaran ditutup, acara ini sudah selesai.');
+            }
+
             if ($totalRegistered >= $event->quota) {
                 return redirect()->route('events.show', $event->slug)
                     ->with('error', 'Maaf, kuota pendaftaran untuk kegiatan ini sudah penuh.');
