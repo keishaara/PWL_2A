@@ -129,8 +129,8 @@
                             <h2 class="text-sm font-bold text-brand-navy">Top Perputaran Dana per Acara</h2>
                             <p class="text-[11px] text-slate-500">Event dengan kontribusi volume perputaran dana terbesar se-kampus.</p>
                         </div>
-                        <span class="text-[11px] font-semibold text-brand-cyan bg-brand-navy px-2.5 py-1 rounded-full">
-                            <i class="fa-solid fa-trophy mr-1 text-brand-noodle"></i> Highlight Event
+                        <span class="text-[11px] font-semibold text-white bg-brand-navy px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-trophy mr-1 text-amber-400"></i>Highlight Event
                         </span>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
