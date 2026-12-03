@@ -1,58 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎓 Univents — Sistem Informasi Acara Kampus Terintegrasi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Tema:** Sistem Informasi Manajemen Kegiatan Kampus & Ticketing Digital
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📖 Deskripsi Aplikasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Selama ini, informasi kegiatan kampus sering tersebar di berbagai media sosial dan grup chat sehingga mahasiswa sulit memantau jadwal, sementara organisasi penyelenggara masih membutuhkan alur publikasi, pendataan, pembayaran, dan presensi yang lebih terpusat. Univents hadir sebagai aplikasi web berbasis Laravel dan PostgreSQL yang menyatukan seluruh proses tersebut untuk tiga peran utama: Mahasiswa, Penyelenggara (Organisasi), dan Admin.   Melalui Univents, mahasiswa dapat mencari dan memfilter acara, menyimpan acara favorit, mendaftar sesuai kuota, mengunggah bukti bayar untuk acara berbayar, mendapatkan E-Ticket ber-QR code hingga E-Sertifikat, serta memberi ulasan. Sementara itu, organisasi dapat mengelola acara, memverifikasi pembayaran, mencatat kehadiran hari-H, dan mengekspor laporan transaksi, sedangkan Admin memvalidasi pengajuan acara, mengelola kategori dan pengguna, serta memantau transaksi secara menyeluruh.   
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ✨ Daftar Fitur
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 👨‍🎓 Mahasiswa
+* Registrasi akun (Nama, NPM, Program Studi, Semester, Email), login, serta pembaruan profil dan kata sandi
+* Pencarian acara berdasarkan kata kunci dan filter kategori serta penyimpanan acara favorit (Event Tersimpan)
+* Pendaftaran acara dengan pengecekan kuota dan pencegahan pendaftaran ganda
+* Alur pembayaran acara berbayar (invoice, unggah bukti transfer, dan pemantauan status pembayaran)
+* Pengunduhan E-Ticket ber-QR Code (PDF) dan E-Sertifikat setelah kehadiran terverifikasi
+* Pemberian rating dan ulasan acara serta notifikasi status pendaftaran dan pembayaran
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 🏛️ Penyelenggara (Organisasi / Ormawa)
+* Dashboard ringkasan statistik acara dan jumlah pendaftar
+* Manajemen acara (CRUD), pengaturan kuota, konfigurasi tiket gratis/berbayar, dan pengajuan validasi ke Admin
+* Verifikasi bukti pembayaran peserta (Approve/Reject) dan ekspor laporan transaksi ke Excel
+* Presensi peserta hari-H menggunakan kode QR/tiket unik serta rekap ulasan peserta
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 🛡️ Administrator
+* Validasi pengajuan acara dari organisasi (persetujuan atau penolakan beserta alasan)
+* Monitoring transaksi global dan ekspor laporan transaksi ke Excel/CSV
+* Pengelolaan master kategori acara serta pengelolaan status keaktifan akun pengguna
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🏗️ Struktur Folder (Pola Arsitektur MVC)
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```text
+univents/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Auth/
+│   │   │   ├── Admin/
+│   │   │   ├── Organization/
+│   │   │   └── Student/
+│   │   └── Middleware/
+│   └── Models/
+│       ├── User.php
+│       ├── Organization.php
+│       ├── Category.php
+│       ├── Event.php
+│       ├── Registration.php
+│       ├── Payment.php
+│       ├── Ticket.php
+│       ├── Certificate.php
+│       ├── EventReview.php
+│       ├── Notification.php
+│       └── History.php
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+│       ├── layouts/
+│       ├── auth/
+│       ├── admin/
+│       ├── organization/
+│       ├── student/
+│       └── welcome.blade.php
+├── routes/
+│   └── web.php
+├── .env.example
+├── composer.json
+├── package.json
+└── README.md
