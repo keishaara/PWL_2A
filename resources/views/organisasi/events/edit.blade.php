@@ -2,38 +2,20 @@
 <html lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @include('organisasi.partials.head')
     <title>Edit Acara - Penyelenggara Univents</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            navy: '#14213D',
-                            coral: '#FF6B5B',
-                            blue: '#1E90FF',
-                            warmBg: '#F8F6F1',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-brand-warmBg text-brand-navy antialiased min-h-screen flex flex-col justify-between">
 
     @include('organisasi.partials.header', ['title' => 'Edit Acara'])
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
+    <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
 
         @include('organisasi.partials.sidebar', ['active' => 'events'])
 
-        <main class="flex-1 min-w-0">
+        <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
+            <div class="max-w-5xl mx-auto">
             <div class="mb-6 flex items-center justify-between">
                 <div>
                     <h1 class="text-2xl font-extrabold text-brand-navy">Edit Acara</h1>
@@ -163,6 +145,7 @@
                     </button>
                 </div>
             </form>
+            </div>
         </main>
     </div>
 
@@ -175,20 +158,18 @@
                 paidFields.classList.add('hidden');
             }
         }
+
+        function previewEditBanner(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('editBannerPreview').src = e.target.result;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
     </script>
     @include('organisasi.partials.footer')
 </body>
 
 </html>
-
-<script>
-function previewEditBanner(input) {
-    if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            document.getElementById('editBannerPreview').src = e.target.result;
-        }
-        reader.readAsDataURL(input.files[0]);
-    }
-}
-</script>

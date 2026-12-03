@@ -16,7 +16,7 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-wider text-brand-cyan mb-3">Menu Penyelenggara</h4>
                 <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-slate-300">
-                    <li><a href="{{ route('organisasi.dashboard') }}" class="hover:text-brand-cyan transition">Acara Saya</a></li>
+                    <li><a href="{{ route('organisasi.dashboard') }}" class="hover:text-brand-cyan transition">Dashboard Organisasi</a></li>
                     <li><a href="{{ route('organisasi.events.create') }}" class="hover:text-brand-cyan transition">Buat Acara Baru</a></li>
                     <li><a href="{{ route('organisasi.payments.index') }}" class="hover:text-brand-cyan transition">Verifikasi Pembayaran</a></li>
                     <li><a href="{{ route('organisasi.attendance.index') }}" class="hover:text-brand-cyan transition">Presensi Hari-H</a></li>

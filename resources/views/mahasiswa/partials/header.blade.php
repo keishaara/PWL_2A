@@ -1,9 +1,15 @@
 <header class="w-full bg-brand-navy border-b border-white/10 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
+            @auth
             <button type="button" onclick="toggleStudentSidebar()" title="Klik untuk Buka/Tutup Sidebar" class="focus:outline-none hover:scale-105 transition">
                 <img src="{{ asset('images/univents-logo.png') }}" alt="Univents" class="h-8 w-auto object-contain">
             </button>
+            @else
+            <a href="{{ url('/') }}" class="focus:outline-none hover:scale-105 transition">
+                <img src="{{ asset('images/univents-logo.png') }}" alt="Univents" class="h-8 w-auto object-contain">
+            </a>
+            @endauth
             <a href="{{ Auth::check() ? route('dashboard') : url('/') }}" class="text-xl font-extrabold tracking-tight text-white hover:opacity-90 transition">
                 Uni<span class="text-[#1E90FF]">vents</span>
             </a>

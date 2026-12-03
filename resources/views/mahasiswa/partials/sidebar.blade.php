@@ -13,7 +13,7 @@ $items = [
 <div id="studentSidebarOverlay" onclick="toggleStudentSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[45] hidden md:hidden"></div>
 
 <aside id="studentSidebar" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85%] -translate-x-full transition-transform duration-200 ease-out bg-white p-4 overflow-y-auto shadow-2xl shrink-0
-                                 md:static md:z-auto md:w-64 md:max-w-none md:translate-x-0 md:bg-white md:border-r md:border-slate-200 md:px-4 md:py-8 md:overflow-visible md:shadow-none">
+                                 md:static md:z-auto md:w-64 md:max-w-none md:translate-x-0 md:bg-white md:border-r md:border-slate-200 md:px-4 md:py-8 md:overflow-visible md:shadow-none md:min-h-[calc(100vh-4rem)]">
     {{-- Header drawer mobile --}}
     <div class="flex items-center justify-between mb-4 md:hidden">
         <span class="text-sm font-bold text-brand-navy">Menu Mahasiswa</span>

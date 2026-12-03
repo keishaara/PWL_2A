@@ -8,10 +8,11 @@
 
     @include('organisasi.partials.header', ['title' => 'Presensi Hari-H'])
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
+    <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
         @include('organisasi.partials.sidebar', ['active' => 'attendance'])
 
-        <main class="flex-1 min-w-0">
+        <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
+            <div class="max-w-6xl mx-auto">
 
             <div class="mb-4">
                 <a href="{{ route('organisasi.attendance.index') }}" class="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-brand-navy transition">
@@ -260,6 +261,7 @@
                 @endif
             </div>
 
+            </div>
         </main>
     </div>
 

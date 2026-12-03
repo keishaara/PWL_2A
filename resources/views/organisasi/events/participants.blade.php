@@ -2,17 +2,17 @@
 <html lang="id">
 
 <head>
-    @include('mahasiswa.partials.head')
+    @include('organisasi.partials.head')
     <title>Daftar Peserta - Univents</title>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-brand-warmBg text-brand-navy antialiased min-h-screen flex flex-col justify-between">
     @include('organisasi.partials.header', ['title' => 'Daftar Peserta'])
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
+    <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
         @include('organisasi.partials.sidebar', ['active' => 'events'])
-        <main class="flex-1 min-w-0">
-            <a href="{{ route('organisasi.dashboard') }}" class="text-sm text-slate-500 hover:underline">← Acara
-                Saya</a>
+        <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
+            <div class="max-w-6xl mx-auto">
+                <a href="{{ route('organisasi.dashboard') }}" class="text-sm text-slate-500 hover:underline">← Dashboard Organisasi</a>
             <h1 class="text-2xl font-extrabold mt-3">{{ $event->title }}</h1>
             <p class="text-sm text-slate-500 mt-1">
                 {{ $event->start_date->format('d M Y H:i') }} · {{ $event->location }} · Peserta: {{ $stats['confirmed'] }}/{{ $event->quota }}
@@ -85,6 +85,7 @@
                 </table>
             </div>
             <div class="mt-5">{{ $registrations->links() }}</div>
+            </div>
         </main>
     </div>
     @include('organisasi.partials.footer')

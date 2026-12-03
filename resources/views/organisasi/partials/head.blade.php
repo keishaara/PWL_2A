@@ -12,6 +12,7 @@
                         blue: '#1E90FF',
                         cyan: '#39D9C1',
                         cyber: '#121E38',
+                        warm: '#F8F6F1',
                         warmBg: '#F8F6F1',
                         amber: '#FCCC6B',
                     }

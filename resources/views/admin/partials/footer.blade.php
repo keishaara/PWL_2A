@@ -16,7 +16,7 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-wider text-brand-cyan mb-3">Panel Kontrol</h4>
                 <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-slate-300">
-                    <li><a href="{{ route('admin.dashboard') }}" class="hover:text-brand-cyan transition">Verifikasi Pengajuan Acara</a></li>
+                    <li><a href="{{ route('admin.dashboard') }}" class="hover:text-brand-cyan transition">Dashboard Admin</a></li>
                     <li><a href="{{ route('admin.categories.index') }}" class="hover:text-brand-cyan transition">Manajemen Kategori</a></li>
                     <li><a href="{{ route('admin.transactions.index') }}" class="hover:text-brand-cyan transition">Monitoring Transaksi</a></li>
                 </ul>

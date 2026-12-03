@@ -10,11 +10,11 @@
 
 <div id="organisasiSidebarOverlay" onclick="toggleOrganisasiSidebar()" class="fixed inset-0 bg-brand-cyber/50 backdrop-blur-sm z-[45] hidden md:hidden"></div>
 
-<aside id="organisasiSidebar" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85%] -translate-x-full transition-transform duration-200 ease-out bg-brand-warm p-4 overflow-y-auto shadow-2xl shrink-0
-                                md:static md:z-auto md:w-64 md:max-w-none md:translate-x-0 md:bg-white md:border-r md:border-slate-200 md:px-4 md:py-8 md:overflow-visible md:shadow-none">
+<aside id="organisasiSidebar" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85%] -translate-x-full transition-transform duration-200 ease-out bg-white p-4 overflow-y-auto shadow-2xl shrink-0
+                                md:static md:z-auto md:w-64 md:max-w-none md:translate-x-0 md:bg-white md:border-r md:border-slate-200 md:px-4 md:py-8 md:overflow-visible md:shadow-none md:min-h-[calc(100vh-4rem)]">
     <div class="flex items-center justify-between mb-4 md:hidden">
         <span class="font-display text-sm font-bold text-brand-navy">Menu penyelenggara</span>
-        <button type="button" onclick="toggleOrganisasiSidebar()" aria-label="Tutup menu" class="w-8 h-8 rounded-lg hover:bg-white text-slate-500 flex items-center justify-center transition">
+        <button type="button" onclick="toggleOrganisasiSidebar()" aria-label="Tutup menu" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center transition">
             <i class="fa-solid fa-xmark"></i>
         </button>
     </div>

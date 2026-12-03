@@ -38,11 +38,12 @@
 
     @include('admin.partials.header')
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
+    <div class="w-full flex-grow flex flex-col md:flex-row [&+footer]:mt-0">
 
         @include('admin.partials.sidebar', ['active' => 'categories'])
 
-        <main class="flex-1 min-w-0">
+        <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
+            <div class="max-w-6xl mx-auto">
 
             <a href="{{ route('admin.categories.index') }}"
                class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-brand-navy mb-5">
@@ -248,6 +249,7 @@
 
             </div>
 
+            </div>
         </main>
     </div>
     @include('admin.partials.footer')
