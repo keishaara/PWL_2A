@@ -20,25 +20,58 @@ class OrganizerEventController extends Controller
             ['name' => $user->name, 'description' => 'Organisasi Mahasiswa']
         );
 
+        // tab "Arsip" = acara yang sudah lewat (end_date < sekarang), semua status
+        $isArchive = $request->get('status') === 'archived';
+
         $query = Event::with('category')
             ->withCount(['registrations as participants_count' => fn ($q) => $q->where('status', 'confirmed')])
-            ->where('organization_id', $organization->id)
-            ->latest();
+            ->where('organization_id', $organization->id);
 
-        if ($request->filled('status') && in_array($request->status, ['pending', 'approved', 'rejected'])) {
-            $query->where('status', $request->status);
+        if ($isArchive) {
+            $query->where('end_date', '<', now())->orderByDesc('end_date');
+        } else {
+            // daftar utama hanya berisi acara yang belum selesai
+            $query->where('end_date', '>=', now())->latest();
+
+            if ($request->filled('status') && in_array($request->status, ['pending', 'approved', 'rejected'])) {
+                $query->where('status', $request->status);
+            }
         }
 
-        $events = $query->paginate(8);
+        $events = $query->paginate(8)->withQueryString();
+
+        $active = fn () => Event::where('organization_id', $organization->id)->where('end_date', '>=', now());
 
         $stats = [
-            'all'      => Event::where('organization_id', $organization->id)->count(),
-            'pending'  => Event::where('organization_id', $organization->id)->where('status', 'pending')->count(),
-            'approved' => Event::where('organization_id', $organization->id)->where('status', 'approved')->count(),
-            'rejected' => Event::where('organization_id', $organization->id)->where('status', 'rejected')->count(),
+            'all'      => $active()->count(),
+            'pending'  => $active()->where('status', 'pending')->count(),
+            'approved' => $active()->where('status', 'approved')->count(),
+            'rejected' => $active()->where('status', 'rejected')->count(),
+            'archived' => Event::where('organization_id', $organization->id)->where('end_date', '<', now())->count(),
         ];
 
         return view('organisasi.events.index', compact('events', 'stats', 'organization'));
+    }
+
+    // pratinjau halaman acara (tampilan organisasi) - semua status, hanya acara milik sendiri
+    public function preview($id)
+    {
+        $organization = Auth::user()->organization;
+        abort_if(! $organization, 404);
+
+        $event = Event::with(['category', 'organization.user', 'registrations'])
+            ->where('organization_id', $organization->id)
+            ->findOrFail($id);
+
+        $totalRegistered = $event->registrations()->where('status', '!=', 'cancelled')->count();
+        $remainingQuota = max(0, $event->quota - $totalRegistered);
+
+        return view('events.eventdetail', [
+            'event'          => $event,
+            'remainingQuota' => $remainingQuota,
+            'isBookmarked'   => false,
+            'role'           => 'organisasi',
+        ]);
     }
 
     public function create()

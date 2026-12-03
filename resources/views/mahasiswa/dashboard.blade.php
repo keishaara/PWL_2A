@@ -150,7 +150,7 @@
                             class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col justify-between hover:border-[#1E90FF] transition duration-200 group shadow-sm">
                             <div>
                                 <div class="relative h-36 w-full overflow-hidden bg-slate-100">
-                                    <img src="{{ $event->banner ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500' }}"
+                                    <img src="{{ $event->banner_url ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500' }}"
                                         alt="{{ $event->title }}"
                                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                                     <span

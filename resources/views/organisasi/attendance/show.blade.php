@@ -46,10 +46,10 @@
                         </div>
                     </div>
 
-                    <a href="{{ route('events.show', $event->slug) }}" target="_blank"
+                    <a href="{{ route('organisasi.events.preview', $event->id) }}"
                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition shrink-0">
                         <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-                        <span>Katalog Publik</span>
+                        <span>Lihat Halaman Acara</span>
                     </a>
                 </div>
             </div>

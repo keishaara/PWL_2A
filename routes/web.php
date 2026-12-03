@@ -49,6 +49,7 @@ Route::post('/session/keep-alive', [AuthController::class, 'keepAlive'])
 Route::get('/dashboard', function () {
     $events = Event::with(['category', 'organization'])
         ->where('status', 'approved')
+        ->where('end_date', '>=', now())
         ->orderBy('start_date', 'asc')
         ->take(3)
         ->get();
@@ -91,6 +92,7 @@ Route::middleware(['auth', 'organizer'])->prefix('organisasi')->name('organisasi
     Route::put('/profil/password', [ProfileController::class, 'updatePasswordOrganizer'])->name('profile.password');
     Route::get('/acara/buat', [OrganizerEventController::class, 'create'])->name('events.create');
     Route::post('/acara', [OrganizerEventController::class, 'store'])->name('events.store');
+    Route::get('/acara/{id}/pratinjau', [OrganizerEventController::class, 'preview'])->name('events.preview');
     Route::get('/acara/{id}/edit', [OrganizerEventController::class, 'edit'])->name('events.edit');
     Route::put('/acara/{id}', [OrganizerEventController::class, 'update'])->name('events.update');
     Route::delete('/acara/{id}', [OrganizerEventController::class, 'destroy'])->name('events.destroy');

@@ -52,8 +52,9 @@
                         if ($stats['approved'] > 0) $parts[] = $stats['approved'] . ' acara tayang di katalog';
                         if ($stats['pending'] > 0) $parts[] = $stats['pending'] . ' menunggu admin';
                         if ($stats['rejected'] > 0) $parts[] = $stats['rejected'] . ' perlu diperbaiki';
+                        if ($stats['archived'] > 0) $parts[] = $stats['archived'] . ' sudah selesai (arsip)';
                     @endphp
-                    <p class="text-sm text-slate-600 mt-2">{{ $stats['all'] == 0 ? 'Belum ada acara. Mulai dari yang pertama.' : implode(', ', $parts) . '.' }}</p>
+                    <p class="text-sm text-slate-600 mt-2">{{ count($parts) == 0 ? 'Belum ada acara. Mulai dari yang pertama.' : implode(', ', $parts) . '.' }}</p>
                 </div>
                 <a href="{{ route('organisasi.events.create') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-coral hover:bg-[#F0584A] text-white text-sm font-display font-bold transition">
                     <i class="fa-solid fa-plus text-sm"></i>
@@ -96,6 +97,7 @@
                 }
             @endphp
 
+            @unless(request('status') === 'archived')
             <div class="grid grid-cols-1 lg:grid-cols-5 lg:items-stretch gap-3 mb-6">
                 <!-- Acara berikutnya -->
                 <div class="lg:col-span-3 lg:h-56 rounded-xl bg-brand-cyber text-white p-4 flex flex-col justify-between gap-3">
@@ -158,6 +160,8 @@
 
             </div>
 
+            @endunless
+
             <!-- Filter status -->
             @php
                 $tabs = [
@@ -165,6 +169,7 @@
                     ['label' => 'Menunggu', 'status' => 'pending', 'count' => $stats['pending']],
                     ['label' => 'Disetujui', 'status' => 'approved', 'count' => $stats['approved']],
                     ['label' => 'Ditolak', 'status' => 'rejected', 'count' => $stats['rejected']],
+                    ['label' => 'Arsip', 'status' => 'archived', 'count' => $stats['archived']],
                 ];
             @endphp
             <nav class="flex items-center gap-1.5 mb-4 overflow-x-auto" aria-label="Filter status acara">
@@ -263,8 +268,8 @@
                             <!-- aksi -->
                             <div class="flex items-center gap-3 text-[13px] font-medium">
                                 @if($event->status === 'approved')
-                                <a href="{{ route('events.show', $event->slug) }}" target="_blank" class="text-brand-blue hover:underline" title="Acara yang sudah disetujui tidak bisa diedit">
-                                    Lihat di katalog <i class="fa-solid fa-arrow-up-right-from-square text-[11px] ml-0.5"></i>
+                                <a href="{{ route('organisasi.events.preview', $event->id) }}" class="text-brand-blue hover:underline" title="Acara yang sudah disetujui tidak bisa diedit">
+                                    Lihat halaman acara <i class="fa-solid fa-arrow-up-right-from-square text-[11px] ml-0.5"></i>
                                 </a>
                                 @else
                                 <a href="{{ route('organisasi.events.edit', $event->id) }}" class="text-brand-blue hover:underline">Edit</a>
@@ -280,9 +285,14 @@
                 </article>
                 @empty
                 <div class="rounded-xl border-2 border-dashed border-slate-300 py-10 text-center">
+                    @if(request('status') === 'archived')
+                    <p class="font-display text-xl font-bold text-brand-navy">Arsip masih kosong</p>
+                    <p class="text-slate-600 mt-1">Acara yang sudah selesai akan otomatis pindah ke sini.</p>
+                    @else
                     <p class="font-display text-xl font-bold text-brand-navy">Belum ada tiket di sini</p>
                     <p class="text-slate-600 mt-1">Acara dengan status ini akan muncul setelah kamu membuatnya.</p>
                     <a href="{{ route('organisasi.events.create') }}" class="inline-block mt-4 font-semibold text-brand-blue hover:underline">Buat acara</a>
+                    @endif
                 </div>
                 @endforelse
             </div>

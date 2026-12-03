@@ -37,7 +37,7 @@
                         <div
                             class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col group hover:border-brand-blue transition">
                             <div class="relative h-40 overflow-hidden bg-slate-100">
-                                <img src="{{ $event->banner ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600' }}"
+                                <img src="{{ $event->banner_url ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600' }}"
                                     alt="{{ $event->title }}"
                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                                 <span

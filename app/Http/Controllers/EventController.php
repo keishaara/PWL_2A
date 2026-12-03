@@ -13,8 +13,17 @@ class EventController extends Controller
     {
         $categories = Category::all();
 
+        // tab: 'upcoming' (belum selesai) atau 'past' (riwayat acara)
+        $tab = $request->get('tab') === 'past' ? 'past' : 'upcoming';
+
         $query = Event::with(['category', 'organization'])
             ->where('status', 'approved');
+
+        if ($tab === 'past') {
+            $query->where('end_date', '<', now());
+        } else {
+            $query->where('end_date', '>=', now());
+        }
 
         if ($request->filled('q')) {
             $keyword = $request->q;
@@ -31,17 +40,29 @@ class EventController extends Controller
             });
         }
 
-        $events = $query->orderBy('start_date', 'asc')->paginate(9);
+        $events = $query->orderBy('start_date', $tab === 'past' ? 'desc' : 'asc')
+            ->paginate(9)
+            ->withQueryString();
 
         $bookmarkedIds = Auth::check()
             ? Auth::user()->bookmarkedEventIds()
             : [];
 
-        return view('events.eventcategory', compact('events', 'categories', 'bookmarkedIds'));
+        return view('events.eventcategory', compact('events', 'categories', 'bookmarkedIds', 'tab'));
     }
 
     public function show($slug)
     {
+        // admin & organisasi tidak boleh melihat halaman versi mahasiswa
+        $user = Auth::user();
+        if ($user && in_array($user->role, ['admin', 'organizer'])) {
+            $found = Event::where('slug', $slug)->firstOrFail();
+
+            return $user->role === 'admin'
+                ? redirect()->route('admin.events.show', $found->id)
+                : redirect()->route('organisasi.events.preview', $found->id);
+        }
+
         $event = Event::with(['category', 'organization.user', 'registrations'])
             ->where('slug', $slug)
             ->where('status', 'approved')
@@ -53,6 +74,8 @@ class EventController extends Controller
         $isBookmarked = Auth::check()
             && in_array($event->id, Auth::user()->bookmarkedEventIds());
 
-        return view('events.eventdetail', compact('event', 'remainingQuota', 'isBookmarked'));
+        $role = 'mahasiswa';
+
+        return view('events.eventdetail', compact('event', 'remainingQuota', 'isBookmarked', 'role'));
     }
 }

@@ -123,16 +123,15 @@
                                     <td class="p-4">
                                         <div class="flex items-center gap-3">
                                             @if($event->banner)
-                                            <img src="{{ asset('storage/' . $event->banner) }}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0">
+                                            <img src="{{ $event->banner_url }}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0">
                                             @else
                                             <div class="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
                                                 <i class="fa-regular fa-image"></i>
                                             </div>
                                             @endif
                                             <div>
-                                                <a href="{{ route('events.show', $event->slug) }}" target="_blank" class="font-bold text-brand-navy hover:text-brand-coral transition text-sm flex items-center gap-1">
+                                                <a href="{{ route('admin.events.show', $event->id) }}" class="font-bold text-brand-navy hover:text-brand-coral transition text-sm flex items-center gap-1">
                                                     {{ $event->title }}
-                                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
                                                 </a>
                                                 <p class="text-[11px] text-slate-400 mt-0.5">
                                                     Oleh: <span class="font-semibold text-slate-600">{{ $event->organization->name ?? 'Organisasi' }}</span>

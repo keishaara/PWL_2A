@@ -41,13 +41,15 @@
 </head>
 
 <body class="bg-[#F8F6F1] text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+    @php $role = $role ?? 'mahasiswa'; @endphp
+
     @include('mahasiswa.partials.toast')
 
-    @include('mahasiswa.partials.header', ['title' => 'Detail Acara'])
+    @include($role . '.partials.header', ['title' => $role === 'organisasi' ? 'Pratinjau Acara' : 'Detail Acara'])
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow flex flex-col md:flex-row gap-8">
 
-        @include('mahasiswa.partials.sidebar', ['active' => 'events'])
+        @include($role . '.partials.sidebar', ['active' => 'events'])
 
         <main class="flex-1 min-w-0">
             @if (session('success'))
@@ -91,7 +93,7 @@
                 <div class="lg:col-span-2 space-y-6">
 
                     <div class="relative rounded-3xl overflow-hidden shadow-lg bg-slate-900 border border-slate-200">
-                        <img src="{{ $event->banner ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000' }}"
+                        <img src="{{ $event->banner_url ?? 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000' }}"
                             alt="{{ $event->title }}" class="w-full h-80 sm:h-96 object-cover">
                         <span
                             class="absolute top-4 left-4 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#14213D]/90 text-white backdrop-blur-md border border-white/20">
@@ -181,6 +183,12 @@
                             </div>
                         </div>
 
+                        @if($role === 'organisasi')
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-600">
+                                <i class="fa-solid fa-eye mr-1"></i>
+                                Ini pratinjau halaman acara. Tombol daftar dan simpan hanya tampil untuk mahasiswa.
+                            </div>
+                        @else
                         @auth
                             @php
                                 $userReg = $event->registrations->where('user_id', Auth::id())->where('status', '!=', 'cancelled')->first();
@@ -213,6 +221,11 @@
                                         @endif
                                     </div>
                                 </div>
+                            @elseif ($event->end_date->isPast())
+                                <button disabled
+                                    class="w-full py-3.5 px-4 rounded-xl bg-slate-300 text-slate-500 font-bold text-sm cursor-not-allowed">
+                                    Acara Sudah Selesai
+                                </button>
                             @elseif ($remainingQuota > 0)
                                 <form action="{{ route('events.register', $event->slug) }}" method="POST">
                                     @csrf
@@ -245,6 +258,7 @@
                                 <span>Masuk untuk Mendaftar</span>
                             </a>
                         @endauth
+                        @endif
 
                         <div class="mt-8 pt-6 border-t border-slate-100">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-3">
@@ -273,7 +287,7 @@
         </main>
         </div>
 
-        @include('mahasiswa.partials.footer')
+        @include($role . '.partials.footer')
 
 </body>
 
