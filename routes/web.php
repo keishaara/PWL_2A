@@ -12,6 +12,7 @@ use App\Http\Controllers\TicketController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\AdminEventController;
 use App\Http\Controllers\AdminCategoryController;
+use App\Http\Controllers\Admin_UserController;
 use App\Http\Controllers\OrganizerEventController;
 use App\Http\Controllers\OrganizerParticipationController;
 use App\Http\Controllers\EventReviewController;
@@ -115,6 +116,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/events/{id}', [AdminEventController::class, 'show'])->name('admin.events.show');
     Route::post('/events/{id}/approve', [AdminEventController::class, 'approve'])->name('admin.events.approve');
     Route::post('/events/{id}/reject', [AdminEventController::class, 'reject'])->name('admin.events.reject');
+
+    Route::get('/users', [Admin_UserController::class, 'index'])->name('admin.users.index');
+    Route::post('/users', [Admin_UserController::class, 'store'])->name('admin.users.store');
+    Route::put('/users/{id}', [Admin_UserController::class, 'update'])->name('admin.users.update');
+    Route::delete('/users/{id}', [Admin_UserController::class, 'destroy'])->name('admin.users.destroy');
+    Route::patch('/users/{id}/toggle-status', [Admin_UserController::class, 'toggleStatus'])->name('admin.users.toggle-status');
 
     Route::get('/categories', [AdminCategoryController::class, 'index'])->name('admin.categories.index');
     Route::get('/categories/{id}', [AdminCategoryController::class, 'show'])->name('admin.categories.show');

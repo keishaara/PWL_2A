@@ -28,6 +28,26 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
         $remember = $request->boolean('remember');
+        $deletedUser = User::onlyTrashed()
+            ->where('email', $credentials['email'])
+            ->whereIn('role', ['student', 'organizer'])
+            ->first();
+
+        if ($deletedUser) {
+            $adminEmail = User::where('role', 'admin')->value('email') ?? 'admin@univents.com';
+
+            return back()->withErrors([
+                'email' => "Akun Anda telah dihapus oleh Administrator. Untuk pengaduan, silakan hubungi email admin: {$adminEmail}",
+            ])->onlyInput('email');
+        }
+        $targetUser = User::where('email', $credentials['email'])->first();
+        if ($targetUser && ! $targetUser->is_active && in_array($targetUser->role, ['student', 'organizer'], true)) {
+            $adminEmail = User::where('role', 'admin')->value('email') ?? 'admin@univents.com';
+
+            return back()->withErrors([
+                'email' => "Akun Anda sedang dinonaktifkan oleh Administrator. Untuk pengaduan atau pengaktifan kembali, silakan hubungi email admin: {$adminEmail}",
+            ])->onlyInput('email');
+        }
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
             $user = Auth::user();

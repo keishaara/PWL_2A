@@ -2,6 +2,7 @@
 $items = [
 'verification' => ['Dashboard Admin', route('admin.dashboard'), 'fa-gauge-high'], 'transactions' => ['Monitoring Transaksi', route('admin.transactions.index'), 'fa-chart-line'],
 'categories' => ['Kelola Kategori', route('admin.categories.index'), 'fa-tags'],
+'users' => ['Kelola Pengguna', route('admin.users.index'), 'fa-users'],
 'profile' => ['Profil Admin', route('admin.profile'), 'fa-user'],
 ];
 @endphp
